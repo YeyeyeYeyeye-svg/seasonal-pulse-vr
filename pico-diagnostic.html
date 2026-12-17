@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PICO 浏览器兼容性检查</title>
+<style>
+  html,body{margin:0;padding:0;background:#f7f0e5;color:#453522;font:16px/1.6 Arial,"Microsoft YaHei",sans-serif}
+  main{max-width:900px;margin:0 auto;padding:18px}
+  h1{font-size:24px} .ok{color:#176b3a}.bad{color:#a32626}
+  img{display:block;width:100%;height:auto;border:1px solid #b89b70;border-radius:8px}
+  li{margin:5px 0;word-break:break-word}
+  code{font-size:13px;word-break:break-all}
+</style>
+</head>
+<body><main>
+<h1>PICO 4 Pro 浏览器检查</h1>
+<p>如果能看到下面的菜单图片，说明公网静态图片资源可以正常读取。</p>
+<img id="sample" src="assets/pico-menu-fallback.jpg" alt="节序·生息菜单测试图">
+<p id="image-state">正在检查图片……</p>
+<h2>浏览器能力</h2><ul id="checks"></ul>
+<h2>浏览器信息</h2><p><code id="ua"></code></p>
+<script>
+(function(){
+  var list=document.getElementById('checks');
+  function add(name,ok,detail){
+    var li=document.createElement('li');
+    li.className=ok?'ok':'bad';
+    li.appendChild(document.createTextNode((ok?'支持：':'未检测到：')+name+(detail?'（'+detail+'）':'')));
+    list.appendChild(li);
+  }
+  function css(prop,value){try{return !!(window.CSS&&CSS.supports&&CSS.supports(prop,value));}catch(e){return false;}}
+  var gl=false,gl2=false;
+  try{var c=document.createElement('canvas');gl2=!!c.getContext('webgl2');gl=!!(gl2||c.getContext('webgl'));}catch(e){}
+  add('CSS 100dvh',css('height','100dvh'));
+  add('CSS aspect-ratio',css('aspect-ratio','16 / 9'));
+  add('CSS 容器单位 cqw',css('width','1cqw'));
+  add('WebGL',gl,gl2?'WebGL 2':'WebGL 1');
+  add('WebXR API',!!(navigator&&navigator.xr));
+  add('HTTPS 安全上下文',!!window.isSecureContext);
+  document.getElementById('ua').textContent=navigator.userAgent||'未提供';
+  var img=document.getElementById('sample');
+  img.onload=function(){document.getElementById('image-state').textContent='图片加载成功。';};
+  img.onerror=function(){document.getElementById('image-state').textContent='图片加载失败，请检查公网资源路径或网络。';};
+  if(img.complete&&img.naturalWidth){document.getElementById('image-state').textContent='图片加载成功。';}
+})();
+</script>
+</main></body></html>

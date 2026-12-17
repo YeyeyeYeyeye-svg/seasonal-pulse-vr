@@ -1,0 +1,28 @@
+PICO 4 Pro 兼容性修复补丁
+
+本补丁针对“电脑能打开、PICO 浏览器访问 home.html 仍是米黄色空白”的现象。
+最可疑的问题是旧版浏览器不支持 dvh / aspect-ratio / 容器查询单位，导致空的 artframe 没有实际高度；同时为主菜单和节气页增加高分辨率 JPEG 资源回退。
+
+本补丁只调整页面布局兼容层，不改动任何 JS、音频、BGM、八段锦动作、GLB 模型或 WebXR 逻辑。
+
+覆盖/新增文件：
+- 覆盖 home.html
+- 覆盖 solar-term-select.html
+- 覆盖 training.html
+- 新增 css/pico-compat.css
+- 新增 assets/pico-menu-fallback.jpg
+- 新增 assets/pico-term-fallback.jpg
+- 新增 pico-diagnostic.html
+
+安装：
+1. 解压本补丁。
+2. 将解压后文件夹中的内容复制到本地 seasonal-pulse-vr 仓库根目录，允许覆盖同名 HTML 文件。
+3. 确认新增的 css 与 assets 子目录合并进原目录，不要删除原有文件。
+4. 用 GitHub Desktop 提交并 Push 到 main。提交说明可写：Fix PICO legacy browser layout fallback。
+5. 等 GitHub Actions 部署成功。
+6. PICO 浏览器先打开： https://yeyeyeyeyeye-svg.github.io/seasonal-pulse-vr/pico-diagnostic.html
+   看见菜单测试图后，再打开 home.html。
+
+若诊断页图片正常但 home 仍空白，请拍摄诊断页能力列表；若图片加载失败，则优先排查 GitHub Pages 资源路径/缓存/网络。
+
+注意：这是基于当前提供的项目文件制作的兼容补丁，尚未在真实 PICO 4 Pro 设备上实测，不能在设备测试前承诺 WebXR 已完全可用。
