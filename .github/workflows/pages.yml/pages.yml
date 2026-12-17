@@ -1,0 +1,32 @@
+
+name Deploy Seasonal Pulse VR
+
+on
+  push
+    branches [main]
+  workflow_dispatch
+
+permissions
+  contents read
+  pages write
+  id-token write
+
+concurrency
+  group pages
+  cancel-in-progress true
+
+jobs
+  deploy
+    environment
+      name github-pages
+      url ${{ steps.deployment.outputs.page_url }}
+    runs-on ubuntu-latest
+    steps
+      - uses actionscheckout@v4
+      - uses actionsconfigure-pages@v5
+      - uses actionsupload-pages-artifact@v3
+        with
+          path .
+      - name Deploy
+        id deployment
+        uses actionsdeploy-pages@v4
