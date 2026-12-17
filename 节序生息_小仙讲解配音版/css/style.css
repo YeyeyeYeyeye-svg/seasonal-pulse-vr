@@ -1,0 +1,613 @@
+/* ============================================
+   二十四节气·八段锦 VR - 国风UI样式
+   卷轴·玉石·竹节·流苏 美学
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  background: #0a0a0a;
+  user-select: none;
+}
+
+a-scene {
+  width: 100vw !important;
+  height: 100vh !important;
+  display: block;
+}
+a-scene.aframe-embedded {
+  width: 100vw !important;
+  height: 100vh !important;
+}
+a-scene canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ===== 加载屏 ===== */
+#loading-screen {
+  position: fixed; inset: 0; z-index: 9999;
+  background: linear-gradient(135deg, #1a0f0a 0%, #2d1810 50%, #1a0f0a 100%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  transition: opacity 0.8s ease;
+}
+#loading-screen.hidden { opacity: 0; pointer-events: none; }
+.loading-spinner {
+  width: 56px; height: 56px;
+  border: 3px solid rgba(212,175,55,0.15);
+  border-top-color: #d4af37; border-radius: 50%;
+  animation: spin 1s linear infinite; margin-bottom: 18px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text {
+  color: #d4af37; font-size: 16px; letter-spacing: 4px;
+  text-shadow: 0 0 20px rgba(212,175,55,0.4);
+}
+.loading-progress {
+  width: 200px; height: 4px;
+  background: rgba(212,175,55,0.15);
+  border-radius: 2px; margin-top: 16px; overflow: hidden;
+}
+.loading-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #d4af37, #ffd700);
+  border-radius: 2px; transition: width 0.3s ease;
+}
+
+/* ===== 标题屏 ===== */
+#title-screen {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  transition: opacity 0.6s ease;
+  pointer-events: auto;
+}
+#title-screen.hidden { opacity: 0; pointer-events: none; transform: scale(1.05); }
+.title-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(26,15,10,0.6) 0%, rgba(45,24,16,0.4) 40%, rgba(26,15,10,0.6) 100%);
+  backdrop-filter: blur(1px);
+}
+.title-content { position: relative; z-index: 1; text-align: center; padding: 40px; }
+.title-main {
+  font-size: 48px; font-weight: 700; letter-spacing: 8px;
+  margin-bottom: 8px; line-height: 1.2;
+  background: linear-gradient(180deg, #ffd700 0%, #d4af37 50%, #b8860b 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  text-shadow: 0 4px 8px rgba(0,0,0,0.4);
+}
+.title-sub {
+  display: inline-block; padding: 4px 16px; margin-bottom: 6px;
+  background: linear-gradient(135deg, #8B2500, #a52a2a);
+  color: #fff; font-size: 18px; letter-spacing: 8px;
+  border-radius: 4px; border: 1px solid rgba(255,215,0,0.3);
+}
+.title-desc { font-size: 13px; color: #8a7355; letter-spacing: 4px; margin-bottom: 32px; }
+.title-divider {
+  width: 120px; height: 1px; margin: 0 auto 32px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+}
+
+/* 节气选择 */
+.solar-term-section { margin-bottom: 32px; }
+.solar-term-label { font-size: 14px; color: #c8a951; letter-spacing: 6px; margin-bottom: 14px; }
+.solar-term-wheel { position: relative; width: 320px; height: 320px; margin: 0 auto; }
+.solar-term-center {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 70px; height: 70px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,175,55,0.2) 0%, rgba(212,175,55,0.05) 70%);
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(212,175,55,0.3);
+}
+.solar-term-center-text { font-size: 13px; color: #d4af37; letter-spacing: 2px; text-align: center; }
+.solar-term-item {
+  position: absolute; width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 11px; font-weight: 600; color: #e8d8a0;
+  background: rgba(40,25,15,0.8); border: 1.5px solid rgba(212,175,55,0.25);
+  transition: all 0.3s ease; white-space: nowrap;
+}
+.solar-term-item:hover { transform: scale(1.2); border-color: #d4af37; color: #ffd700; }
+.solar-term-item.active {
+  background: rgba(212,175,55,0.25); border-color: #ffd700; color: #ffd700;
+  box-shadow: 0 0 16px rgba(255,215,0,0.4); transform: scale(1.15);
+}
+.solar-term-item.season-spring { border-color: rgba(136,200,136,0.4); }
+.solar-term-item.season-spring:hover { border-color: #88c888; color: #a8e8a8; }
+.solar-term-item.season-summer { border-color: rgba(255,165,0,0.4); }
+.solar-term-item.season-summer:hover { border-color: #ffa500; color: #ffcc66; }
+.solar-term-item.season-autumn { border-color: rgba(210,105,30,0.4); }
+.solar-term-item.season-autumn:hover { border-color: #d2691e; color: #e8a060; }
+.solar-term-item.season-winter { border-color: rgba(112,128,144,0.4); }
+.solar-term-item.season-winter:hover { border-color: #708090; color: #a0b0c0; }
+
+/* 按钮组 */
+.btn-group { display: flex; gap: 14px; justify-content: center; margin-top: 8px; flex-wrap: wrap; }
+.btn {
+  padding: 12px 32px; font-size: 15px; font-weight: 600; letter-spacing: 4px;
+  border: none; border-radius: 6px; cursor: pointer; transition: all 0.3s ease;
+  font-family: inherit; text-decoration: none; display: inline-block;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #b8860b 0%, #d4af37 50%, #b8860b 100%);
+  color: #1a0f0a; box-shadow: 0 4px 16px rgba(212,175,55,0.3);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(212,175,55,0.5); }
+.btn-secondary {
+  background: rgba(40,25,15,0.8); color: #c8a951;
+  border: 1px solid rgba(212,175,55,0.3);
+}
+.btn-secondary:hover { background: rgba(60,35,20,0.9); border-color: #d4af37; color: #ffd700; }
+.btn-vr {
+  background: linear-gradient(135deg, #1a3a5c 0%, #2a5a8c 100%);
+  color: #a0c8ff; border: 1px solid rgba(100,150,255,0.3);
+}
+.btn-vr:hover { box-shadow: 0 4px 20px rgba(100,150,255,0.3); }
+
+/* ============================================================
+   ===== 训练 HUD —— 国风卷轴·玉石·竹节风格 =====
+   ============================================================ */
+#training-hud {
+  position: fixed; inset: 0; z-index: 50;
+  pointer-events: none; display: none;
+}
+#training-hud.active { display: block; }
+
+/* ===== 左上角：节气玉牌 ===== */
+.hud-term-badge {
+  position: absolute; top: 20px; left: 24px;
+  pointer-events: auto;
+}
+.jade-pendant {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #a8e8a8, #4A7C4A 60%, #2d5a2d);
+  border: 3px solid #d4af37;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(74,124,74,0.4), inset 0 2px 8px rgba(255,255,255,0.2);
+  position: relative;
+}
+.jade-pendant .term-name { font-size: 14px; color: #fff; font-weight: 600; letter-spacing: 1px; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+.jade-pendant .term-num { font-size: 8px; color: #e8f5e8; letter-spacing: 1px; margin-top: 1px; }
+/* 流苏装饰 */
+.jade-pendant::after {
+  content: ''; position: absolute; bottom: -16px; left: 50%; transform: translateX(-50%);
+  width: 3px; height: 14px;
+  background: linear-gradient(180deg, #d4af37, #b8860b);
+  border-radius: 2px;
+}
+.jade-pendant::before {
+  content: ''; position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%);
+  width: 8px; height: 8px; border-radius: 50%;
+  background: radial-gradient(circle, #ffd700, #b8860b);
+  box-shadow: 0 0 6px rgba(255,215,0,0.3);
+}
+
+/* ===== 顶部中央：卷轴横幅 ===== */
+.hud-scroll-banner {
+  position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
+  pointer-events: auto;
+}
+.scroll-banner {
+  display: flex; align-items: center;
+  background: linear-gradient(180deg, #f5e6d3 0%, #e8d5b8 50%, #f5e6d3 100%);
+  padding: 10px 40px; border-radius: 4px;
+  border-top: 2px solid #b8860b; border-bottom: 2px solid #b8860b;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  position: relative;
+}
+/* 卷轴左端 */
+.scroll-banner::before {
+  content: ''; position: absolute; left: -12px; top: 50%; transform: translateY(-50%);
+  width: 16px; height: 120%; border-radius: 4px;
+  background: linear-gradient(180deg, #8B6914, #d4af37, #8B6914);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+/* 卷轴右端 */
+.scroll-banner::after {
+  content: ''; position: absolute; right: -12px; top: 50%; transform: translateY(-50%);
+  width: 16px; height: 120%; border-radius: 4px;
+  background: linear-gradient(180deg, #8B6914, #d4af37, #8B6914);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.scroll-banner-text {
+  font-size: 20px; color: #3d2218; font-weight: 600; letter-spacing: 4px;
+  white-space: nowrap;
+}
+/* 中国结吊坠 */
+.scroll-tassel {
+  position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+  width: 12px; height: 20px; margin-top: 2px;
+  background: #c44; border-radius: 3px;
+}
+.scroll-tassel::after {
+  content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+  width: 2px; height: 12px;
+  background: linear-gradient(180deg, #c44, #8B2500);
+}
+
+/* ===== 右上角：进度面板 ===== */
+.hud-progress-panel {
+  position: absolute; top: 20px; right: 24px;
+  pointer-events: auto;
+  display: flex; flex-direction: column; gap: 8px; align-items: flex-end;
+}
+.progress-label {
+  font-size: 12px; color: #ffd700; letter-spacing: 2px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+}
+/* 竹节进度条 */
+.bamboo-progress {
+  width: 180px; height: 14px;
+  background: rgba(20,12,8,0.6); border-radius: 7px;
+  border: 1px solid rgba(74,124,74,0.3);
+  overflow: hidden; position: relative;
+}
+.bamboo-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4A7C4A, #6a9c6a, #4A7C4A);
+  border-radius: 7px; transition: width 0.3s ease;
+  position: relative;
+}
+/* 竹节装饰线 */
+.bamboo-progress::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, transparent, transparent 22px, rgba(0,0,0,0.15) 22px, rgba(0,0,0,0.15) 24px);
+  pointer-events: none; z-index: 1;
+}
+.rep-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 16px; border-radius: 20px;
+  background: rgba(40,25,15,0.8); border: 1px solid rgba(212,175,55,0.25);
+  font-size: 12px; color: #e8d8a0; letter-spacing: 1px;
+}
+.rep-badge .rep-num { color: #ffd700; font-weight: 600; font-size: 14px; }
+
+/* ===== 左侧中部：呼吸指引卷轴 ===== */
+.hud-breath-guide {
+  position: absolute; top: 50%; left: 24px; transform: translateY(-50%);
+  pointer-events: auto;
+}
+.breath-scroll {
+  background: linear-gradient(180deg, #ffe4e1 0%, #ffd0d5 50%, #ffe4e1 100%);
+  padding: 16px 14px; border-radius: 6px;
+  border: 1px solid rgba(255,182,193,0.4);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  writing-mode: vertical-rl;
+  position: relative;
+  min-height: 120px;
+}
+.breath-scroll::before, .breath-scroll::after {
+  content: ''; position: absolute; left: 50%; transform: translateX(-50%);
+  width: 120%; height: 8px; border-radius: 4px;
+  background: linear-gradient(90deg, #c44, #8B2500, #c44);
+}
+.breath-scroll::before { top: -4px; }
+.breath-scroll::after { bottom: -4px; }
+.breath-scroll-text {
+  font-size: 16px; color: #8B2500; font-weight: 600; letter-spacing: 6px;
+  writing-mode: vertical-rl; text-orientation: upright;
+}
+.breath-icon {
+  font-size: 20px; text-align: center; margin-bottom: 6px;
+}
+
+/* ===== 底部中央：呼吸节奏波 ===== */
+.hud-breath-rhythm {
+  position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+  pointer-events: auto;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.rhythm-label {
+  font-size: 11px; color: #6a9c6a; letter-spacing: 3px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+}
+.rhythm-wave {
+  width: 280px; height: 36px; position: relative;
+  background: rgba(20,12,8,0.3); border-radius: 18px;
+  overflow: hidden;
+}
+.rhythm-wave-svg {
+  width: 100%; height: 100%;
+}
+.rhythm-glow-dot {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 12px; height: 12px; border-radius: 50%;
+  background: radial-gradient(circle, #ffd700, #d4af37);
+  box-shadow: 0 0 12px rgba(255,215,0,0.6);
+  animation: rhythmDot 4s ease-in-out infinite;
+}
+@keyframes rhythmDot {
+  0%, 100% { left: 10%; opacity: 0.6; }
+  50% { left: 90%; opacity: 1; }
+}
+
+/* ===== 右下角：暂停/退出按钮 ===== */
+.hud-controls-jade {
+  position: absolute; bottom: 24px; right: 24px;
+  pointer-events: auto;
+  display: flex; gap: 14px;
+}
+.jade-btn {
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 3px solid #d4af37; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 600; letter-spacing: 1px;
+  transition: all 0.25s; font-family: inherit;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.jade-btn:hover { transform: scale(1.1); }
+.jade-btn:active { transform: scale(0.95); }
+.jade-btn-pause {
+  background: radial-gradient(circle at 30% 30%, #a8e8a8, #4A7C4A 60%, #2d5a2d);
+  color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+.jade-btn-exit {
+  background: radial-gradient(circle at 30% 30%, #ff8888, #c44 60%, #8B2500);
+  color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+
+/* ===== 底部中央描述（动作要点） ===== */
+.hud-action-tip {
+  position: absolute; bottom: 76px; left: 50%; transform: translateX(-50%);
+  pointer-events: none;
+  background: rgba(20,12,8,0.6); border-radius: 8px;
+  padding: 8px 20px; max-width: 500px; text-align: center;
+  border: 1px solid rgba(212,175,55,0.15);
+}
+.hud-action-tip-text {
+  font-size: 12px; color: #e8d5a0; letter-spacing: 2px; line-height: 1.6;
+}
+
+/* ===== 步骤进度点（卷轴下方） ===== */
+.hud-step-dots {
+  position: absolute; top: 64px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 8px; pointer-events: auto;
+}
+.step-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: rgba(212,175,55,0.2); transition: all 0.3s ease;
+}
+.step-dot.completed { background: #d4af37; }
+.step-dot.current {
+  background: #ffd700; box-shadow: 0 0 10px rgba(255,215,0,0.6);
+  transform: scale(1.4);
+}
+
+/* ===== 节气信息浮窗 ===== */
+#term-info-popup {
+  position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%);
+  background: rgba(20,12,8,0.9); border: 1px solid rgba(212,175,55,0.3);
+  border-radius: 8px; padding: 16px 24px; z-index: 80;
+  display: none; pointer-events: none; text-align: center;
+}
+#term-info-popup.show { display: block; animation: fadeUp 0.4s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translate(-50%,10px); } to { opacity: 1; transform: translate(-50%,0); } }
+.term-info-name { font-size: 22px; color: #ffd700; margin-bottom: 4px; letter-spacing: 4px; }
+.term-info-desc { font-size: 12px; color: #c8a951; letter-spacing: 2px; }
+
+/* ===== 完成屏 ===== */
+#completion-screen {
+  position: fixed; inset: 0; z-index: 90;
+  background: radial-gradient(ellipse at center, rgba(212,175,55,0.15) 0%, rgba(10,10,10,0.92) 70%);
+  display: none; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+#completion-screen.show { display: flex; animation: fadeIn 0.6s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.completion-title { font-size: 34px; color: #ffd700; margin-bottom: 12px; letter-spacing: 8px; text-shadow: 0 0 30px rgba(255,215,0,0.4); }
+.completion-subtitle { font-size: 14px; color: #c8a951; letter-spacing: 4px; margin-bottom: 32px; }
+
+/* ===== VR 提示 ===== */
+.vr-hint {
+  position: fixed; top: 12px; right: 12px;
+  background: rgba(20,12,8,0.7); color: #8a7355;
+  font-size: 11px; padding: 6px 12px; border-radius: 4px;
+  border: 1px solid rgba(212,175,55,0.12);
+  z-index: 60; letter-spacing: 1px;
+}
+
+/* ===== A-Frame VR 按钮覆盖 ===== */
+.a-enter-vr, .a-enter-ar { z-index: 70 !important; }
+.a-enter-vr-button {
+  background: linear-gradient(135deg, #2a5a8c, #1a3a5c) !important;
+  border: 1px solid rgba(100,150,255,0.4) !important;
+}
+
+/* ===== 移动端适配 ===== */
+@media (max-width: 768px) {
+  .title-main { font-size: 32px; letter-spacing: 4px; }
+  .title-sub { font-size: 14px; letter-spacing: 6px; }
+  .solar-term-wheel { width: 260px; height: 260px; }
+  .solar-term-item { width: 36px; height: 36px; font-size: 10px; }
+  .solar-term-center { width: 60px; height: 60px; }
+  .scroll-banner { padding: 8px 24px; }
+  .scroll-banner-text { font-size: 16px; letter-spacing: 2px; }
+  .hud-term-badge { top: 12px; left: 12px; }
+  .jade-pendant { width: 48px; height: 48px; }
+  .hud-progress-panel { top: 12px; right: 12px; }
+  .bamboo-progress { width: 120px; }
+  .hud-breath-guide { display: none; }
+  .rhythm-wave { width: 200px; }
+  .hud-controls-jade { bottom: 12px; right: 12px; }
+  .jade-btn { width: 44px; height: 44px; font-size: 12px; }
+  .btn { padding: 10px 20px; font-size: 13px; }
+}
+
+/* ===== 得分面板 —— 国风评分系统 ===== */
+.hud-score-panel{
+  position:absolute;top:110px;right:24px;
+  pointer-events:auto;
+  display:flex;flex-direction:column;gap:6px;align-items:flex-end;
+}
+.score-panel-title{
+  font-size:11px;color:#c8a951;letter-spacing:3px;
+  text-shadow:0 1px 4px rgba(0,0,0,0.6);
+}
+.score-live-row{
+  display:flex;align-items:center;gap:8px;
+}
+.score-live-label{
+  font-size:11px;color:#8a7355;letter-spacing:1px;
+}
+.score-live-val{
+  font-size:24px;font-weight:700;letter-spacing:1px;
+  color:#ffd700;text-shadow:0 0 8px rgba(255,215,0,0.3);
+  min-width:40px;text-align:right;transition:color 0.3s;
+}
+.score-bar-container{
+  width:180px;height:8px;
+  background:rgba(20,12,8,0.6);border-radius:4px;
+  border:1px solid rgba(212,175,55,0.15);
+  overflow:hidden;
+}
+.score-bar-fill{
+  height:100%;border-radius:4px;
+  background:linear-gradient(90deg,#c44,#ff8888);
+  transition:width 0.3s ease,background 0.3s ease;
+}
+.score-feedback{
+  font-size:12px;font-weight:600;letter-spacing:2px;
+  color:#6a9c6a;text-align:right;transition:color 0.3s;
+}
+.score-total-row{
+  display:flex;align-items:center;gap:6px;
+  padding:4px 12px;border-radius:16px;
+  background:rgba(40,25,15,0.8);
+  border:1px solid rgba(212,175,55,0.25);
+}
+.score-total-label{
+  font-size:10px;color:#8a7355;letter-spacing:1px;
+}
+.score-total-val{
+  font-size:16px;font-weight:700;color:#ffd700;
+}
+.score-star{
+  font-size:14px;margin-left:4px;
+}
+
+/* 得分弹跳动画 */
+@keyframes scorePop{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.3)}
+  100%{transform:scale(1)}
+}
+.score-pop{animation:scorePop 0.3s ease}
+
+/* 得分飘字 */
+.score-float-text{
+  position:absolute;pointer-events:none;
+  font-size:18px;font-weight:700;letter-spacing:1px;
+  text-shadow:0 2px 8px rgba(0,0,0,0.6);
+  animation:scoreFloat 1.2s ease-out forwards;
+  z-index:55;
+}
+@keyframes scoreFloat{
+  0%{opacity:0;transform:translateY(0) scale(0.8)}
+  20%{opacity:1;transform:translateY(-10px) scale(1.2)}
+  100%{opacity:0;transform:translateY(-60px) scale(1)}
+}
+
+/* 动作示范状态指示 */
+.hud-demo-status{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  padding:8px 24px;border-radius:20px;
+  background:rgba(20,12,8,0.7);
+  border:1px solid rgba(212,175,55,0.3);
+  font-size:13px;color:#ffd700;letter-spacing:3px;
+  display:none;
+}
+.hud-demo-status.show{display:block;animation:fadeIn 0.3s ease}
+.hud-demo-status.practice{
+  border-color:rgba(106,156,106,0.4);
+  color:#6a9c6a;
+}
+
+/* 完成屏得分总结 */
+.completion-score-section{
+  margin-bottom:20px;text-align:center;
+}
+.completion-total-score{
+  font-size:48px;font-weight:700;color:#ffd700;
+  text-shadow:0 0 30px rgba(255,215,0,0.4);
+  margin-bottom:4px;
+}
+.completion-score-label{
+  font-size:13px;color:#c8a951;letter-spacing:4px;margin-bottom:12px;
+}
+.completion-stars{
+  font-size:24px;letter-spacing:4px;margin-bottom:16px;
+}
+.completion-score-detail{
+  font-size:12px;color:#8a7355;line-height:1.8;
+}
+
+/* VR 模式下隐藏桌面 UI */
+.in-vr-mode #title-screen,
+.in-vr-mode #training-hud,
+.in-vr-mode #term-info-popup,
+.in-vr-mode .vr-hint,
+.in-vr-mode #completion-screen {
+  display: none !important;
+}
+
+
+/* ===== P2 练习 HUD：按参考稿收敛信息层级 ===== */
+#training-hud .hud-score-panel { display: none; }
+#training-hud .hud-action-tip { display: none; }
+#training-hud .hud-term-badge { top: 18px; left: 22px; }
+#training-hud .jade-pendant {
+  width: 84px; height: 84px;
+  background: radial-gradient(circle at 32% 28%, #f9e8c8, #e5c99c 62%, #b58a52);
+  border: 3px solid #d9ad62;
+  box-shadow: 0 4px 18px rgba(65,38,18,.28), inset 0 2px 10px rgba(255,255,255,.45);
+}
+#training-hud .jade-pendant .term-name { color: #6b2b1d; font-size: 22px; text-shadow: none; }
+#training-hud .jade-pendant .term-num { color: #6b4a2b; font-size: 10px; }
+#training-hud .hud-scroll-banner { top: 20px; }
+#training-hud .scroll-banner { min-width: 420px; justify-content: center; padding: 12px 46px; }
+#training-hud .scroll-banner-text { color: #6f2418; font-size: 25px; letter-spacing: 3px; }
+#training-hud .hud-progress-panel {
+  top: 20px; right: 24px; min-width: 300px;
+  padding: 12px 18px; border-radius: 18px;
+  background: rgba(255,247,225,.88);
+  border: 2px solid rgba(197,151,83,.82);
+  box-shadow: 0 4px 18px rgba(55,34,18,.18);
+}
+#training-hud .progress-label { color: #553c27; font-size: 17px; text-shadow: none; }
+#training-hud .bamboo-progress { width: 260px; height: 17px; background: #e8ddc6; border-color: #c6a66f; }
+#training-hud .rep-badge { color: #5d3826; font-size: 15px; }
+#training-hud .hud-breath-guide { left: 28px; top: 46%; }
+#training-hud .breath-scroll {
+  background: rgba(255,246,226,.94); color: #6b2b1d;
+  border: 2px solid #d8b477; box-shadow: 0 5px 18px rgba(55,34,18,.2);
+  min-height: 170px; padding: 18px 16px;
+}
+#training-hud .breath-scroll-text { color: #6b2b1d; font-size: 17px; font-weight: 700; }
+#training-hud .hud-breath-rhythm { left: 12%; right: 34%; bottom: 34px; transform: none; }
+#training-hud .rhythm-wave { width: 100%; height: 54px; border: 2px solid rgba(225,190,123,.85); background: rgba(239,248,219,.82); }
+#training-hud .rhythm-label { color: #6a593d; font-size: 14px; }
+#training-hud .hud-controls-jade { right: 28px; bottom: 30px; gap: 18px; }
+#training-hud .jade-btn { width: 86px; height: 86px; font-size: 21px; }
+@media (max-width: 900px) {
+  #training-hud .hud-scroll-banner { top: 112px; }
+  #training-hud .scroll-banner { min-width: 0; max-width: 72vw; padding: 8px 22px; }
+  #training-hud .scroll-banner-text { font-size: 16px; }
+  #training-hud .hud-progress-panel { min-width: 0; max-width: 42vw; padding: 8px 10px; }
+  #training-hud .bamboo-progress { width: 34vw; }
+  #training-hud .jade-pendant { width: 64px; height: 64px; }
+  #training-hud .jade-pendant .term-name { font-size: 17px; }
+  #training-hud .hud-breath-rhythm { left: 5%; right: 34%; bottom: 18px; }
+  #training-hud .jade-btn { width: 62px; height: 62px; font-size: 16px; }
+}

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14231f">
+<title>节序·生息｜二十四节气 AI 导引</title>
+<style>
+:root{--ink:#172521;--jade:#24473f;--jade2:#35685b;--gold:#d8b77a;--paper:#f5eddd;--muted:#aeb9ad;--line:rgba(216,183,122,.28);--accent:#d69a9c}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 75% 5%,#35564b 0,#1c332d 34%,#14231f 76%);color:var(--paper);font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:radial-gradient(#e7d3a4 0.6px,transparent .6px);background-size:18px 18px}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit}
+.shell{width:min(1240px,94vw);margin:0 auto;padding:22px 0 54px;position:relative}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding:10px 0 18px}
+.brand{display:flex;align-items:center;gap:12px}
+.seal{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:serif;font-size:22px;box-shadow:inset 0 0 0 4px rgba(216,183,122,.08)}
+.brand h1{font-family:serif;font-weight:600;letter-spacing:4px;font-size:22px;margin:0}
+.brand small{display:block;color:#b7c2b4;letter-spacing:2px;font-size:10px;margin-top:4px}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.nav a{padding:9px 14px;border:1px solid var(--line);border-radius:999px;color:#e4d4b6;font-size:12px}
+.nav a:hover{background:rgba(216,183,122,.12)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:48px 0 28px;min-height:310px}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:4px}
+.hero h2{font-family:serif;font-size:clamp(34px,5vw,58px);font-weight:500;line-height:1.16;letter-spacing:5px;margin:14px 0}
+.hero p{max-width:610px;color:#c4d0c4;line-height:1.9;font-size:14px}
+.hero-art{height:290px;position:relative;display:flex;align-items:center;justify-content:center}
+.hero-art:before{content:"";position:absolute;width:250px;height:250px;border:1px solid rgba(216,183,122,.4);border-radius:50%;box-shadow:0 0 80px rgba(216,183,122,.12),inset 0 0 60px rgba(216,183,122,.08)}
+.hero-art:after{content:"";position:absolute;width:310px;height:310px;border:1px dashed rgba(216,183,122,.22);border-radius:50%;animation:turn 60s linear infinite}
+.hero-art img{height:290px;max-width:90%;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 20px 28px rgba(0,0,0,.32))}
+@keyframes turn{to{transform:rotate(360deg)}}
+.current-pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:rgba(12,25,21,.4);border-radius:999px;padding:9px 15px;color:#e7d5b1;font-size:12px}
+.current-pill strong{color:var(--gold);font-size:16px}
+.layout{display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:start}
+.panel{background:linear-gradient(145deg,rgba(37,65,56,.92),rgba(20,38,33,.94));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 44px rgba(0,0,0,.16)}
+.panel h3{font-family:serif;font-size:21px;font-weight:500;letter-spacing:2px;margin:0 0 8px;color:#f4e8d0}
+.sub{font-size:12px;color:#aab9aa;line-height:1.7;margin:0 0 18px}
+.field-label{display:block;color:#d9c79f;font-size:12px;letter-spacing:2px;margin:16px 0 8px}
+select{width:100%;background:#132720;color:#f5eddd;border:1px solid rgba(216,183,122,.35);padding:12px;border-radius:10px;outline:none}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.level{border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.03);color:#c6d1c6;padding:10px 4px;font-size:12px;cursor:pointer}
+.level.active{background:rgba(216,183,122,.16);border-color:var(--gold);color:#ffe2a9}
+.primary{width:100%;border:0;border-radius:12px;padding:14px 16px;margin-top:18px;background:linear-gradient(110deg,#c59c5b,#f0d69d);color:#2b241a;font-weight:700;letter-spacing:3px;cursor:pointer;box-shadow:0 8px 22px rgba(202,161,92,.18)}
+.primary:disabled{opacity:.55;cursor:wait}
+.secondary{border:1px solid var(--line);background:transparent;color:#e7d5b1;border-radius:999px;padding:10px 15px;cursor:pointer}
+.status{font-size:11px;color:#b3c1b4;margin-top:12px;min-height:18px}
+.status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#9fbd91;margin-right:8px}
+.status.offline:before{background:#d3a36e}
+.plan-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.provider{border:1px solid var(--line);color:var(--gold);font-size:10px;padding:6px 9px;border-radius:999px;white-space:nowrap}
+.plan-title{font-family:serif;font-size:29px;font-weight:500;letter-spacing:2px;margin:7px 0 10px}
+.plan-text{font-size:13px;line-height:1.9;color:#c6d0c4}
+.meta-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+.meta{border:1px solid rgba(216,183,122,.18);background:rgba(10,24,20,.26);border-radius:12px;padding:13px}
+.meta label{display:block;color:#aab9aa;font-size:10px;letter-spacing:2px;margin-bottom:6px}
+.meta strong{font-size:13px;line-height:1.7;color:#f0e1c2;font-weight:500}
+.section-title{font-family:serif;font-size:18px;font-weight:500;letter-spacing:2px;margin:26px 0 12px;color:#f1dfbd}
+.movements{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.move-card{background:rgba(9,23,19,.36);border:1px solid rgba(216,183,122,.18);border-radius:14px;overflow:hidden}
+.move-card video{width:100%;aspect-ratio:16/9;display:block;object-fit:cover;background:#101c18}
+.move-info{padding:12px}
+.move-no{color:var(--gold);font-size:10px;letter-spacing:2px}
+.move-name{font-size:13px;color:#f2e5cb;margin:5px 0}
+.move-desc{font-size:11px;line-height:1.6;color:#aebcaf;min-height:35px}
+.move-tip{font-size:11px;color:#d8c49c;margin-top:8px}
+.challenge{border:1px solid rgba(216,183,122,.28);border-radius:15px;padding:17px;background:linear-gradient(130deg,rgba(216,183,122,.09),rgba(10,24,20,.3))}
+.challenge-title{font-family:serif;font-size:18px;color:#f0d8a9}
+.game-mission{font-size:12px;line-height:1.8;color:#c6d1c6;border-left:2px solid var(--gold);padding:2px 0 2px 10px;margin:9px 0 12px}
+.question{font-size:14px;line-height:1.7;margin:10px 0 14px;color:#eee2cb}
+.options{display:grid;gap:8px}
+.option{width:100%;text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(216,183,122,.2);color:#d5dfd4;border-radius:9px;padding:11px 13px;font-size:12px;cursor:pointer}
+.option:hover{border-color:var(--gold);background:rgba(216,183,122,.1)}
+.option.correct{border-color:#8dbb8d;background:rgba(90,150,100,.18)}
+.option.wrong{border-color:#ca8c7e;background:rgba(180,90,70,.16)}
+.feedback{font-size:12px;line-height:1.7;color:#d9c69f;margin-top:10px;min-height:18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.actions .primary{width:auto;margin:0;flex:1;min-width:180px}
+.foot{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;color:#9eac9f;font-size:11px;line-height:1.8;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.disclaimer{color:#b5aa93}
+@media(max-width:900px){.hero{grid-template-columns:1fr .6fr;gap:8px}.layout{grid-template-columns:1fr}.movements{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.shell{width:92vw}.topbar{align-items:flex-start;flex-direction:column}.hero{grid-template-columns:1fr;padding:30px 0 18px}.hero-art{display:none}.hero h2{font-size:34px}.movements{grid-template-columns:1fr}.meta-grid{grid-template-columns:1fr}.panel{padding:17px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="css/polished-audio-only.css"><link rel="stylesheet" href="css/fairy-voice.css"></head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><div class="seal">序</div><div><h1>节序·生息</h1><small>24 SOLAR TERMS · AI GUIDED BADUANJIN</small></div></div>
+    <nav class="nav"><a href="home.html">返回主菜单</a><a href="solar-term-select.html">二十四节气</a><a href="index.html">进入 VR</a></nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">A SEASONAL BODY EXPERIENCE</div>
+      <h2>让节气成为<br>身体的时间感</h2>
+      <p>以二十四节气为时间坐标，以八段锦为身体语言。Agent 识别当前时令，编排可执行的动作序列，并将物候意象转译为园林光影、呼吸节奏与互动挑战。</p>
+      <div class="current-pill">当前时令 <strong id="current-term">—</strong><span id="current-date">—</span></div>
+    </div>
+    <div class="hero-art"><img src="assets/girl-front.png" alt="节气小仙角色立绘"></div>
+  </section>
+
+  <main class="layout">
+    <aside class="panel">
+      <h3>时令设定</h3>
+      <p class="sub">系统按本机日期识别节气（常用日期估算），也可以手动选择，适合展览演示与跨季节体验。</p>
+      <label class="field-label" for="term-select">选择节气</label>
+      <select id="term-select"></select>
+      <label class="field-label">练习强度</label>
+      <div class="levels">
+        <button class="level" data-level="gentle">舒缓</button>
+        <button class="level" data-level="beginner">初阶</button>
+        <button class="level active" data-level="standard">标准</button>
+      </div>
+      <button class="primary" id="generate-btn">生成节气体验</button>
+      <div class="status" id="agent-status">正在检测 Agent 服务…</div>
+      <p class="sub" style="margin-top:18px">动作库采用八段锦既有八式，AI 只负责节气叙事、场景提示与口播编排，不会自行发明动作或替代动作审核。</p>
+    </aside>
+
+    <section class="panel" aria-live="polite">
+      <div class="plan-head">
+        <div>
+          <div class="eyebrow">SEASONAL AGENT PLAN</div>
+          <div class="plan-title" id="plan-title">正在载入当前节气…</div>
+        </div>
+        <span class="provider" id="provider-label">本地节气规则</span>
+      </div>
+      <p class="plan-text" id="plan-narrative">生成后，这里将展示本节气的文化叙事与身体体验主题。</p>
+      <div class="meta-grid">
+        <div class="meta"><label>场景氛围</label><strong id="scene-mood">园林 · 光影 · 物候</strong></div>
+        <div class="meta"><label>呼吸提示</label><strong id="breath-cue">自然呼吸，不屏息、不勉强</strong></div>
+        <div class="meta"><label>小仙引导</label><strong id="coach-script">等待生成动作引导…</strong></div>
+        <div class="meta"><label>体验结构</label><strong id="plan-structure">动作示范 → 跟练 → 节气挑战</strong></div>
+      </div>
+
+      <h4 class="section-title">本节气动作编排</h4>
+      <div class="movements" id="movement-list"></div>
+
+      <h4 class="section-title">节气互动游戏</h4>
+      <div class="challenge" id="challenge">
+        <div class="challenge-title" id="game-title">节气寻迹</div>
+        <div class="game-mission" id="game-mission">观察场景中的物候线索，完成节气挑战。</div>
+        <div class="question" id="game-question">生成体验后，开始一题节气物候挑战。</div>
+        <div class="options" id="game-options"></div>
+        <div class="feedback" id="game-feedback"></div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="start-vr-btn">带着本节气方案进入 VR</button>
+        <button class="secondary" id="speak-btn">听取小仙引导</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>节序·生息｜二十四节气 × AI Agent × 沉浸式八段锦</span>
+    <span class="disclaimer">小仙讲解包含节气文化与动作提示；文化体验与运动引导作品，不构成医疗建议，练习请以舒适、安全为准。</span>
+  </footer>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/seasonal-agent.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  let selectedTerm = '立春';
+  let selectedLevel = 'standard';
+  let currentPlan = null;
+  let challengeLocked = false;
+
+  function init(){
+    const idx = SolarTermAgent.approxIndex(new Date());
+    const autoTerm = SOLAR_TERMS[idx >= 0 ? idx : 0].name;
+    selectedTerm = autoTerm;
+    $('current-term').textContent = autoTerm;
+    $('current-date').textContent = new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric'});
+    SOLAR_TERMS.forEach((term,i)=>{
+      const opt=document.createElement('option');
+      opt.value=term.name; opt.textContent=term.name+' · '+term.desc;
+      if(term.name===autoTerm) opt.selected=true;
+      $('term-select').appendChild(opt);
+    });
+    $('term-select').addEventListener('change',e=>{
+      selectedTerm=e.target.value; sessionStorage.setItem("selectedTerm",selectedTerm); window.AudioExperience?.playTerm(selectedTerm);
+      $('current-term').textContent=selectedTerm;
+      renderPlan(SolarTermAgent.buildLocalPlan(selectedTerm,selectedLevel),'本地节气规则');
+    });
+    document.querySelectorAll('.level').forEach(btn=>btn.addEventListener('click',()=>{
+      document.querySelectorAll('.level').forEach(b=>b.classList.toggle('active',b===btn));
+      selectedLevel=btn.dataset.level;
+      renderPlan(SolarTermAgent.buildLocalPlan(selectedTerm,selectedLevel),'本地节气规则');
+    }));
+    $('generate-btn').addEventListener('click',generate);
+    $('start-vr-btn').addEventListener('click',startVR);
+    $('speak-btn').addEventListener('click',speakGuide);
+    renderPlan(SolarTermAgent.buildLocalPlan(selectedTerm,selectedLevel),'本地节气规则');
+    checkHealth();
+  }
+
+  function checkHealth(){ $('agent-status').textContent='本地节气编排 · 无需联网模型服务'; $('agent-status').classList.add('offline'); }
+  function generate(){currentPlan=SolarTermAgent.buildLocalPlan(selectedTerm,selectedLevel);renderPlan(currentPlan,'本地节气规则');$('agent-status').textContent='已完成当令动作与物候挑战编排';}
+  function renderPlan(plan,label){
+    currentPlan=plan;
+    $('plan-title').textContent=plan.title||plan.termName+' · 节气体验';
+    $('plan-narrative').textContent=plan.narrative||'以节气物候为线索展开身体体验。';
+    $('scene-mood').textContent=plan.sceneMood||'园林 · 光影 · 物候';
+    $('breath-cue').textContent=plan.breathCue||'自然呼吸，不屏息、不勉强';
+    $('coach-script').textContent=plan.coachScript||'请跟随小仙示范，动作以舒适为准。';
+    $('provider-label').textContent=label||'本地节气规则';
+    $('plan-structure').textContent=(plan.movements||[]).length+' 组动作 · 视频示范与 3D 跟练 · 物候挑战';
+    const list=$('movement-list'); list.innerHTML='';
+    (plan.movements||[]).forEach((move,i)=>{
+      const card=document.createElement('article'); card.className='move-card';
+      const clip={1:'assets/action-01-full.mp4',2:'assets/action-02-bow.mp4'}[move.id];
+      const video=document.createElement(clip?'video':'img');
+      const pose={2:'assets/poses/move-2.webp',3:'assets/poses/move-3.webp',4:'assets/poses/move-4.webp',5:'assets/poses/move-5.webp'}[move.id]||'assets/poses/idle.webp';
+      if(clip){video.src=clip;video.muted=true;video.loop=true;video.playsInline=true;video.preload='metadata';video.poster=pose;video.addEventListener('click',()=>{if(video.paused)video.play().catch(()=>{});else video.pause();});}else{video.src=pose;video.alt=move.id>=6?'待机参考，动作详见文字':'对应定式参考';video.style.cssText='width:100%;height:170px;object-fit:contain;background:#f6e8d4';}
+      const info=document.createElement('div'); info.className='move-info';
+      const no=document.createElement('div'); no.className='move-no'; no.textContent='MOVEMENT 0'+move.id;
+      const name=document.createElement('div'); name.className='move-name'; name.textContent=move.name;
+      const desc=document.createElement('div'); desc.className='move-desc'; desc.textContent=move.description;
+      const tip=document.createElement('div'); tip.className='move-tip'; tip.textContent=move.breathPattern||move.tips||'自然呼吸';
+      info.append(no,name,desc,tip); card.append(video,info); list.appendChild(card);
+    });
+    const game=plan.game||{};
+    $('game-title').textContent=game.title||'节气寻迹';
+    $('game-mission').textContent=game.mission||'观察场景中的物候线索，完成节气挑战。';
+    $('game-question').textContent=game.question||'观察场景中的物候线索，完成节气挑战。';
+    $('game-feedback').textContent='';
+    challengeLocked=false;
+    const opts=$('game-options'); opts.innerHTML='';
+    (game.options||[]).forEach((option,index)=>{
+      const b=document.createElement('button'); b.className='option'; b.textContent=option;
+      b.addEventListener('click',()=>answerChallenge(index,game));
+      opts.appendChild(b);
+    });
+  }
+
+  function answerChallenge(index,game){
+    if(challengeLocked)return;
+    challengeLocked=true;
+    const buttons=[...$('game-options').querySelectorAll('button')];
+    buttons.forEach((b,i)=>{
+      b.disabled=true;
+      if(i===game.answerIndex)b.classList.add('correct');
+      else if(i===index)b.classList.add('wrong');
+    });
+    const ok=index===game.answerIndex;
+    if (ok && window.AudioExperience) AudioExperience.playGameSuccess();
+    $('game-feedback').textContent=(ok?'答对了，节气印记已点亮。':'再观察一次节气线索。')+' '+(game.explanation||'')+' '+(game.reward||'');
+  }
+
+  function startVR(){
+    if(!currentPlan)currentPlan=SolarTermAgent.buildLocalPlan(selectedTerm,selectedLevel);
+    try{
+      sessionStorage.setItem('selectedTerm',selectedTerm);
+      sessionStorage.setItem('agentPlan',JSON.stringify(currentPlan));
+    }catch(e){}
+    location.href='index.html';
+  }
+
+  function speakGuide(){
+    if(window.FairyVoice){ FairyVoice.showPlan(currentPlan,{force:true}); return; }
+    if(!currentPlan||!('speechSynthesis' in window))return;
+    speechSynthesis.cancel();
+    const utterance=new SpeechSynthesisUtterance(currentPlan.coachScript||currentPlan.narrative||'跟随小仙，开始节气练习。');
+    utterance.lang='zh-CN'; utterance.rate=.93; utterance.pitch=1.2;
+    speechSynthesis.speak(utterance);
+  }
+
+  init();
+})();
+</script>
+<script src="js/polished-audio.js"></script>
+<script src="js/fairy-voice.js"></script></body>
+</html>

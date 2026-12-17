@@ -1,0 +1,79 @@
+{
+  "project": "节序·生息",
+  "version": "1.0",
+  "note": "将 Stable Audio 生成的音频按文件名放入对应目录；没有对应文件时播放器会显示待上传，不会播放错误音频。",
+  "tracks": {
+    "opening": "opening.mp3",
+    "menu": "menu.mp3",
+    "seasonSpring": "seasons/spring.mp3",
+    "seasonSummer": "seasons/summer.mp3",
+    "seasonAutumn": "seasons/autumn.mp3",
+    "seasonWinter": "seasons/winter.mp3",
+    "transition": "transition.mp3",
+    "completion": "completion.mp3",
+    "exit": "exit.mp3",
+    "gameExplore": "games/explore.mp3",
+    "gameSuccess": "games/success.mp3",
+    "gameReward": "games/reward.mp3",
+    "movements": {
+      "1": "movements/movement-01.mp3",
+      "2": "movements/movement-02.mp3",
+      "3": "movements/movement-03.mp3",
+      "4": "movements/movement-04.mp3",
+      "5": "movements/movement-05.mp3",
+      "6": "movements/movement-06.mp3",
+      "7": "movements/movement-07.mp3",
+      "8": "movements/movement-08.mp3"
+    },
+    "terms": {
+      "立春": "terms/term-01.mp3",
+      "雨水": "terms/term-02.mp3",
+      "惊蛰": "terms/term-03.mp3",
+      "春分": "terms/term-04.mp3",
+      "清明": "terms/term-05.mp3",
+      "谷雨": "terms/term-06.mp3",
+      "立夏": "terms/term-07.mp3",
+      "小满": "terms/term-08.mp3",
+      "芒种": "terms/term-09.mp3",
+      "夏至": "terms/term-10.mp3",
+      "小暑": "terms/term-11.mp3",
+      "大暑": "terms/term-12.mp3",
+      "立秋": "terms/term-13.mp3",
+      "处暑": "terms/term-14.mp3",
+      "白露": "terms/term-15.mp3",
+      "秋分": "terms/term-16.mp3",
+      "寒露": "terms/term-17.mp3",
+      "霜降": "terms/term-18.mp3",
+      "立冬": "terms/term-19.mp3",
+      "小雪": "terms/term-20.mp3",
+      "大雪": "terms/term-21.mp3",
+      "冬至": "terms/term-22.mp3",
+      "小寒": "terms/term-23.mp3",
+      "大寒": "terms/term-24.mp3"
+    },
+    "baduanjin": "baduanjin.mp3"
+  },
+  "season_mapping": {
+    "spring": "take-1-take-1.mp3",
+    "summer": "take-2-take-2.mp3",
+    "autumn": "take-3-take-3.mp3",
+    "winter": "take-4-take-4.mp3"
+  },
+  "usage_mapping": {
+    "1": {
+      "role": "baduanjin_all_eight_movements",
+      "file": "baduanjin.mp3",
+      "loop": true
+    },
+    "2": {
+      "role": "entry_page_intro",
+      "file": "opening.mp3",
+      "loop": false
+    },
+    "3": {
+      "role": "exit_page_outro",
+      "file": "exit.mp3",
+      "loop": false
+    }
+  }
+}

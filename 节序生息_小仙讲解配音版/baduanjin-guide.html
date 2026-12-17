@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>二十四节气·八段锦 · 动作详解</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#d4af37;--gold-l:#ffd700;--gold-d:#b8860b;
+  --bg:#1a0f0a;--bg2:#2d1810;--bg3:#3d2218;
+  --cream:#f5e6d3;--text:#c8a951;--text-d:#8a7355;
+  --red:#8B2500;--jade:#4A7C4A;
+}
+html,body{width:100%;height:100%;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",serif;background:var(--bg);color:var(--text);user-select:none}
+
+/* ===== 整体布局 ===== */
+#app{display:flex;width:100vw;height:100vh}
+
+/* ===== 左侧菜单栏 ===== */
+#sidebar{
+  width:260px;min-width:260px;height:100%;
+  background:linear-gradient(180deg,var(--bg2) 0%,var(--bg) 100%);
+  border-right:1px solid rgba(212,175,55,0.15);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.sidebar-header{
+  padding:24px 20px 16px;
+  border-bottom:1px solid rgba(212,175,55,0.1);
+  text-align:center;
+}
+.sidebar-header .logo{
+  font-size:18px;font-weight:700;color:var(--gold-l);
+  letter-spacing:4px;margin-bottom:4px;
+  background:linear-gradient(180deg,#ffd700,#d4af37,#b8860b);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.sidebar-header .sub{font-size:11px;color:var(--text-d);letter-spacing:3px}
+
+.menu-list{flex:1;overflow-y:auto;padding:8px 0}
+.menu-list::-webkit-scrollbar{width:4px}
+.menu-list::-webkit-scrollbar-thumb{background:rgba(212,175,55,0.2);border-radius:2px}
+
+.menu-item{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 20px;cursor:pointer;
+  transition:all 0.25s ease;
+  border-left:3px solid transparent;
+  position:relative;
+}
+.menu-item:hover{background:rgba(212,175,55,0.06)}
+.menu-item.active{
+  background:rgba(212,175,55,0.1);
+  border-left-color:var(--gold-l);
+}
+.menu-item .num{
+  width:28px;height:28px;border-radius:50%;
+  background:rgba(212,175,55,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:600;color:var(--text-d);
+  flex-shrink:0;transition:all 0.25s;
+}
+.menu-item.active .num{
+  background:linear-gradient(135deg,var(--gold-d),var(--gold-l));
+  color:var(--bg);box-shadow:0 0 12px rgba(255,215,0,0.3);
+}
+.menu-item .info{flex:1;min-width:0}
+.menu-item .name{font-size:14px;color:var(--text);letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu-item.active .name{color:var(--gold-l)}
+.menu-item .tags{font-size:10px;color:var(--text-d);margin-top:2px}
+.menu-item .diff{font-size:10px;flex-shrink:0}
+.menu-item .diff span{color:var(--gold)}
+
+.sidebar-footer{
+  padding:12px 20px;border-top:1px solid rgba(212,175,55,0.1);
+}
+.sidebar-footer .term-hint{
+  font-size:11px;color:var(--text-d);line-height:1.6;
+}
+.sidebar-footer .term-hint strong{color:var(--gold)}
+
+/* ===== 右侧主内容 ===== */
+#content{
+  flex:1;height:100%;overflow-y:auto;
+  background:radial-gradient(ellipse at 30% 20%,rgba(45,24,16,0.6),transparent 60%),
+             radial-gradient(ellipse at 70% 80%,rgba(26,15,10,0.8),transparent 60%),
+             var(--bg);
+}
+#content::-webkit-scrollbar{width:6px}
+#content::-webkit-scrollbar-thumb{background:rgba(212,175,55,0.15);border-radius:3px}
+
+.content-inner{padding:30px 40px;max-width:900px;margin:0 auto}
+
+/* 动作标题 */
+.move-header{
+  display:flex;align-items:flex-start;gap:24px;margin-bottom:28px;
+  padding-bottom:24px;border-bottom:1px solid rgba(212,175,55,0.12);
+}
+.move-header .big-num{
+  font-size:48px;font-weight:800;
+  background:linear-gradient(180deg,#ffd700,#b8860b);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;flex-shrink:0;
+}
+.move-header .title-block{flex:1}
+.move-header .title-block h1{
+  font-size:26px;color:var(--gold-l);letter-spacing:4px;margin-bottom:4px;
+}
+.move-header .title-block .meta{
+  display:flex;gap:16px;font-size:12px;color:var(--text-d);
+}
+.move-header .title-block .meta span{display:flex;align-items:center;gap:4px}
+.move-header .title-block .meta .pill{
+  padding:2px 8px;border-radius:3px;
+  background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.15);
+}
+
+/* SVG 姿势图区 */
+.pose-section{
+  display:flex;gap:32px;margin-bottom:28px;
+}
+.pose-diagram{
+  flex-shrink:0;width:220px;
+  background:linear-gradient(180deg,rgba(45,24,16,0.5),rgba(26,15,10,0.3));
+  border:1px solid rgba(212,175,55,0.15);border-radius:10px;
+  padding:16px;display:flex;flex-direction:column;align-items:center;
+}
+.pose-diagram .svg-wrap{
+  width:180px;height:220px;
+  display:flex;align-items:center;justify-content:center;
+}
+.pose-diagram .caption{
+  margin-top:8px;font-size:12px;color:var(--text-d);
+  text-align:center;letter-spacing:1px;
+}
+.pose-diagram .step-dots{
+  margin-top:8px;display:flex;gap:4px;
+}
+.pose-diagram .step-dots .dot{
+  width:6px;height:6px;border-radius:50%;background:rgba(212,175,55,0.2);
+}
+.pose-diagram .step-dots .dot.active{background:var(--gold-l)}
+
+/* 右侧描述区 */
+.pose-desc{flex:1;min-width:0}
+.pose-desc .desc-text{
+  font-size:15px;line-height:1.9;color:var(--cream);
+  background:rgba(45,24,16,0.3);border-radius:8px;
+  padding:16px 20px;border-left:3px solid var(--gold-d);
+}
+
+/* 信息卡片网格 */
+.info-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;
+}
+.info-card{
+  background:rgba(45,24,16,0.35);
+  border:1px solid rgba(212,175,55,0.12);
+  border-radius:8px;padding:18px 20px;
+  transition:border-color 0.3s;
+}
+.info-card:hover{border-color:rgba(212,175,55,0.25)}
+.info-card .card-title{
+  display:flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:600;color:var(--gold);
+  margin-bottom:12px;letter-spacing:2px;
+}
+.info-card .card-title .icon{
+  width:24px;height:24px;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0;
+}
+.info-card ul{list-style:none;padding:0}
+.info-card li{
+  font-size:13px;line-height:1.8;color:var(--text);
+  padding:4px 0 4px 16px;position:relative;
+}
+.info-card li::before{
+  content:'';position:absolute;left:0;top:11px;
+  width:5px;height:5px;border-radius:50%;
+  background:var(--gold-d);
+}
+.info-card li strong{color:var(--cream)}
+.info-card .single-text{
+  font-size:13px;line-height:1.8;color:var(--text);
+}
+.info-card .single-text strong{color:var(--cream)}
+
+/* 技巧提示框 */
+.tip-box{
+  background:linear-gradient(135deg,rgba(74,124,74,0.15),rgba(45,24,16,0.3));
+  border:1px solid rgba(74,124,74,0.25);border-radius:8px;
+  padding:16px 20px;margin-bottom:24px;
+  display:flex;gap:12px;align-items:flex-start;
+}
+.tip-box .tip-icon{
+  width:32px;height:32px;border-radius:50%;
+  background:rgba(74,124,74,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.tip-box .tip-content{flex:1}
+.tip-box .tip-content .tip-label{
+  font-size:12px;color:#6A9C6A;font-weight:600;letter-spacing:2px;margin-bottom:4px;
+}
+.tip-box .tip-content .tip-text{
+  font-size:13px;line-height:1.7;color:var(--cream);
+}
+
+/* 错误警示框 */
+.error-box{
+  background:linear-gradient(135deg,rgba(139,37,0,0.12),rgba(45,24,16,0.3));
+  border:1px solid rgba(139,37,0,0.2);border-radius:8px;
+  padding:16px 20px;margin-bottom:24px;
+}
+.error-box .error-label{
+  font-size:12px;color:#C75050;font-weight:600;letter-spacing:2px;margin-bottom:8px;
+}
+.error-box ul{list-style:none;padding:0}
+.error-box li{
+  font-size:13px;line-height:1.8;color:var(--text);
+  padding:4px 0 4px 16px;position:relative;
+}
+.error-box li::before{
+  content:'✕';position:absolute;left:0;top:4px;
+  font-size:10px;color:#C75050;
+}
+
+/* 底部导航 */
+.bottom-nav{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 0;border-top:1px solid rgba(212,175,55,0.12);
+  margin-top:8px;
+}
+.bottom-nav .nav-btn{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 20px;border-radius:6px;cursor:pointer;
+  background:rgba(45,24,16,0.4);border:1px solid rgba(212,175,55,0.15);
+  font-size:13px;color:var(--text-d);transition:all 0.25s;
+}
+.bottom-nav .nav-btn:hover{
+  background:rgba(60,35,20,0.6);border-color:var(--gold-d);color:var(--gold-l);
+}
+.bottom-nav .nav-btn .arrow{font-size:16px}
+.bottom-nav .nav-btn .label{font-size:11px;letter-spacing:1px}
+.bottom-nav .nav-btn .name{font-size:13px;color:var(--cream)}
+.bottom-nav .nav-btn.right{text-align:right}
+
+/* 节气养生条 */
+.seasonal-bar{
+  margin-top:24px;padding:16px 24px;
+  background:linear-gradient(90deg,rgba(74,124,74,0.08),rgba(212,175,55,0.05),rgba(139,37,0,0.05));
+  border-radius:8px;border:1px solid rgba(212,175,55,0.08);
+  display:flex;align-items:center;gap:16px;
+}
+.seasonal-bar .season-icon{
+  width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+}
+.seasonal-bar .season-text{flex:1}
+.seasonal-bar .season-text .label{font-size:11px;color:var(--text-d);letter-spacing:2px;margin-bottom:2px}
+.seasonal-bar .season-text .content{font-size:13px;color:var(--cream);line-height:1.6}
+
+/* 动画 */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.content-inner.anim{animation:fadeInUp 0.4s ease}
+
+/* 响应式 */
+@media(max-width:900px){
+  #sidebar{width:200px;min-width:200px}
+  .info-grid{grid-template-columns:1fr}
+  .pose-section{flex-direction:column}
+  .pose-diagram{width:100%}
+}
+</style>
+<link rel="stylesheet" href="css/polished-audio-only.css"><link rel="stylesheet" href="css/fairy-voice.css"></head>
+<body>
+
+<div id="app">
+  <!-- ====== 左侧菜单栏 ====== -->
+  <div id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">八段锦</div>
+      <div class="sub">动作详解 · 八式</div>
+    </div>
+    <div class="menu-list" id="menu-list"></div>
+    <div class="sidebar-footer">
+      <div class="term-hint">
+        <strong>四季养生</strong><br>
+        春舒肝 · 夏清心<br>
+        秋润肺 · 冬固肾
+      </div>
+      <a href="home.html" style="display:block;margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.15);color:var(--gold-l);font-size:12px;text-decoration:none;text-align:center;letter-spacing:2px;transition:all 0.2s">🏠 返回首页</a>
+      <a href="science-education.html" style="display:block;margin-top:6px;padding:8px 12px;border-radius:8px;background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.15);color:var(--gold);font-size:12px;text-decoration:none;text-align:center;letter-spacing:2px;transition:all 0.2s">📖 寓教于乐科普堂 →</a>
+      <a href="index.html" style="display:block;margin-top:6px;padding:8px 12px;border-radius:8px;background:rgba(139,37,0,0.08);border:1px solid rgba(196,68,68,0.1);color:var(--red-l);font-size:12px;text-decoration:none;text-align:center;letter-spacing:2px;transition:all 0.2s">🥽 进入VR场景 →</a>
+    </div>
+  </div>
+
+  <!-- ====== 右侧内容 ====== -->
+  <div id="content">
+    <div class="content-inner" id="content-inner"></div>
+  </div>
+</div>
+
+<script>
+// ===== 八段锦完整数据 =====
+const MOVEMENTS = [
+  {
+    id:1, name:"两手托天理三焦", short:"托天", diff:"★☆☆☆☆",
+    meridian:"三焦经", duration:"36秒", breaths:"6次呼吸",
+    desc:"自然站立，两足分开与肩同宽。两手十指交叉，翻掌向上，缓缓托举过头顶，如托天之状。臂肘挺直，目视双手，意念如托苍天。稍停片刻后，双手从两侧自然下落，恢复起始姿势。",
+    keyPoints:[
+      "十指交叉于小腹前，翻掌上托",
+      "双臂缓缓上举至头顶正上方，肘关节充分伸展",
+      "上托时如托天状，力在掌根",
+      "稍停片刻，体会三焦经气舒展",
+      "下落时双手从两侧分开，如落雁展翅"
+    ],
+    breathing:"上托时缓缓吸气，将气引入丹田；下落时缓缓呼气，气沉下焦。一托一落为一个完整呼吸周期，动作与呼吸紧密配合。",
+    benefits:[
+      "调理三焦经气，疏通上中下三焦",
+      "拉伸脊柱，缓解腰背僵硬",
+      "扩张胸廓，增加肺活量",
+      "促进内脏蠕动，改善消化功能",
+      "舒展肩臂关节，预防肩周炎"
+    ],
+    errors:[
+      "手臂未完全伸直，肘关节弯曲",
+      "上托时憋气或呼吸过浅",
+      "身体后仰或前倾，重心不稳",
+      "十指交叉不紧密，手掌松散",
+      "下落速度过快，缺少控制"
+    ],
+    tip:"意念集中在掌心，想象双手托起一片天空。上托时感受脊柱一节一节被拉开，如同竹子拔节生长。动作要慢、要稳、要到位。",
+    seasonTip:"春季练习时，想象托起的是春日暖阳，温暖全身；冬季练习时，想象托起的是冬日暖流，温煦三焦。",
+    poseType:"arms_up"
+  },
+  {
+    id:2, name:"左右开弓似射雕", short:"开弓", diff:"★★☆☆☆",
+    meridian:"肝经·胆经", duration:"36秒", breaths:"6次呼吸",
+    desc:"马步站立，两臂在胸前交叉。一手如握弓背向侧推出，另一手如拉弓弦至肩前，目视推手方向，如弯弓射雕之势。左右交替进行，每侧三次。",
+    keyPoints:[
+      "马步站稳，两脚间距约为三倍肩宽",
+      "两臂胸前交叉，掌心向内",
+      "一手向侧平推，力达掌根，如握弓背",
+      "另一手屈肘拉至肩前，如拉弓弦",
+      "目随推手，如射雕远望",
+      "下盘稳固，重心在两腿之间"
+    ],
+    breathing:"开弓推出时缓缓吸气，拉弓至满时闭气片刻；还原时缓缓呼气。左右交替，节奏均匀。",
+    benefits:[
+      "扩展胸廓，增强心肺功能",
+      "疏肝利胆，调理肝胆经气",
+      "增强肩臂力量和灵活性",
+      "锻炼马步稳定性，强健下肢",
+      "改善圆肩驼背，矫正体态"
+    ],
+    errors:[
+      "马步不够低，腿部未充分弯曲",
+      "拉弓时耸肩，肩颈紧张",
+      "推手方向偏斜，不在水平面",
+      "目视前方而非随推手方向",
+      "身体随手臂转动，马步变形"
+    ],
+    tip:"想象自己是草原上的神箭手，弯弓搭箭，目视远方飞鹰。推手要稳如磐石，拉弦要蓄势待发。马步要稳，如树生根。",
+    seasonTip:"春季肝气升发，此式疏肝利胆效果最佳。练习时想象春风拂面，肝气舒展。",
+    poseType:"bow_draw"
+  },
+  {
+    id:3, name:"调理脾胃须单举", short:"单举", diff:"★☆☆☆☆",
+    meridian:"胃经·脾经", duration:"36秒", breaths:"6次呼吸",
+    desc:"自然站立，一手翻掌上举至头顶上方，掌心向上如托天；另一手翻掌下按至髋侧，掌心向下如按地。两手力方向相反，如天地上拔。左右交替进行。",
+    keyPoints:[
+      "上举手掌心朝天，力在掌根，臂肘伸直",
+      "下按手掌心向地，力在掌心，臂肘伸直",
+      "两手力方向相反，形成对拔之势",
+      "身体中正，不向一侧倾斜",
+      "上举时体会脾胃升降之机"
+    ],
+    breathing:"上举下按时缓缓吸气，还原时缓缓呼气。一左一右为一个完整循环。",
+    benefits:[
+      "调理脾胃，促进消化吸收",
+      "升清降浊，改善脾胃气机",
+      "缓解胃胀、食欲不振等消化问题",
+      "拉伸侧腰，疏通胁肋部经络",
+      "增强肩臂上举力量"
+    ],
+    errors:[
+      "两手动作不同步，一快一慢",
+      "上举手臂弯曲，未完全伸展",
+      "身体侧倾，脊柱不正",
+      "下按手过于用力，导致紧张",
+      "呼吸与动作脱节"
+    ],
+    tip:"想象一手托天、一手按地，天地之间的力量在身体中对拔拉开。体会脾胃在这一升一降中得到调和，如同大地春耕，万物生长。",
+    seasonTip:"长夏（小暑大暑前后）脾土当令，此式调理脾胃效果尤佳。四季皆宜，饭后一小时练习为好。",
+    poseType:"one_up_one_down"
+  },
+  {
+    id:4, name:"五劳七伤往后瞧", short:"后瞧", diff:"★☆☆☆☆",
+    meridian:"膀胱经·胆经", duration:"36秒", breaths:"6次呼吸",
+    desc:"自然站立，两手自然下垂于体侧。头缓缓转向左后方，目视远方，下颌微收。稍停后缓缓回正，再转向右后方。交替进行，动作缓慢柔和。",
+    keyPoints:[
+      "转头时只转头部和颈部，身体不动",
+      "下颌微收，颈部后侧充分拉伸",
+      "目视后方远方，目光远眺",
+      "转头速度缓慢均匀，不可猛转",
+      "两肩下沉放松，不随头转动"
+    ],
+    breathing:"转头时缓缓吸气，回正时缓缓呼气。一左一右为一个完整循环。",
+    benefits:[
+      "放松颈部肌肉，缓解颈椎疲劳",
+      "疏通颈项部经络，调理膀胱经",
+      "缓解五劳（心肝脾肺肾）和七伤",
+      "改善头部供血，预防头晕",
+      "舒缓精神紧张，安神定志"
+    ],
+    errors:[
+      "身体随头部转动，躯干扭转",
+      "转头速度过快，可能损伤颈椎",
+      "转头幅度不够，未充分后瞧",
+      "转头时闭眼或目光散乱",
+      "肩部随头部上耸"
+    ],
+    tip:"想象身后有美丽的风景，缓缓回头望去。颈部如天鹅般优雅转动，不急不躁。这一式看似简单，贵在慢、稳、远。",
+    seasonTip:"秋季肺气当令，往后瞧可疏通项背膀胱经，有助于秋季养肺。长期伏案者尤宜多练。",
+    poseType:"head_turn"
+  },
+  {
+    id:5, name:"摇头摆尾去心火", short:"摇头", diff:"★★★☆☆",
+    meridian:"心经·肾经", duration:"36秒", breaths:"6次呼吸",
+    desc:"马步下蹲，两手按于膝上。头向左前方俯倾，同时尾椎向右后方摆动；然后头向右前方俯倾，尾椎向左后方摆动。头尾相随，如龙摇头摆尾之势。",
+    keyPoints:[
+      "马步蹲稳，大腿与地面尽量平行",
+      "两手扶膝，十指相对",
+      "头部和尾椎做相反方向运动",
+      "摇头时颈部放松，摆尾时腰部发力",
+      "动作连贯，头尾相随如一条龙",
+      "幅度由小到大，循序渐进"
+    ],
+    breathing:"摇头摆尾时缓缓吸气，回正时缓缓呼气。动作与呼吸同步。",
+    benefits:[
+      "去心火，安神志，调理心经",
+      "活动脊柱，疏通督脉",
+      "强健腰膝，锻炼核心肌群",
+      "缓解心烦失眠，平复情绪",
+      "调理肾水，水火既济"
+    ],
+    errors:[
+      "摇动幅度过大，导致头晕",
+      "马步不稳，重心起伏",
+      "头和尾同向运动，未做相反方向",
+      "腰部僵硬，不灵活",
+      "速度过快，缺少控制"
+    ],
+    tip:"想象自己是一条在云中翻腾的龙，头摇尾摆，威风凛凛。但龙虽威猛，动作却柔和飘逸。关键在于头尾的相反运动和腰部的灵活旋转。",
+    seasonTip:"夏季心火旺盛，此式去心火效果最佳。夏季午后练习，有助于清心降火、安神定志。",
+    poseType:"horse_stance_sway"
+  },
+  {
+    id:6, name:"两手攀足固肾腰", short:"攀足", diff:"★★☆☆☆",
+    meridian:"肾经·膀胱经", duration:"36秒", breaths:"6次呼吸",
+    desc:"自然站立，两臂从体侧上举至头顶。然后弯腰前俯，双手沿腿后侧下滑至足踝或足面，尽量贴近腿部。稍停后，缓缓起身，恢复站立姿势。",
+    keyPoints:[
+      "上举时双臂充分伸展，脊柱拔长",
+      "弯腰时从髋关节折叠，非弯背",
+      "双手沿腿后侧缓缓下滑至足",
+      "膝关节保持伸直，不弯曲",
+      "下攀时呼气放松，起身时吸气发力",
+      "量力而行，不可勉强"
+    ],
+    breathing:"上举时吸气，弯腰下攀时呼气，攀足底部时闭气片刻，起身时吸气。一俯一起为一个完整循环。",
+    benefits:[
+      "固肾壮腰，强健腰部肌肉",
+      "拉伸腿后侧膀胱经，疏通经气",
+      "柔韧脊柱，增加前屈幅度",
+      "促进肾脏气血流通",
+      "缓解腰酸背痛，改善坐骨神经痛"
+    ],
+    errors:[
+      "弯腰时膝盖弯曲，减小拉伸",
+      "弯背而非屈髋，脊柱未拉直",
+      "下攀速度过快，缺少控制",
+      "勉强下压，导致肌肉拉伤",
+      "起身时弯腰起，而非直背起"
+    ],
+    tip:"想象一棵大树在风中弯腰，树梢触地。弯腰时脊柱如柳条般柔软，但起身时要如大树般挺直。循序渐进，每天多攀一寸。",
+    seasonTip:"冬季肾气当令，此式固肾壮腰效果最佳。冬季晨起练习，温煦肾阳，固本培元。",
+    poseType:"bend_forward"
+  },
+  {
+    id:7, name:"攒拳怒目增气力", short:"攒拳", diff:"★★☆☆☆",
+    meridian:"肝经·心经", duration:"36秒", breaths:"6次呼吸",
+    desc:"马步站立，两手握拳置于腰侧。一拳向前猛力冲出，拳心向下，同时怒目圆睁注视拳头。冲拳后旋臂翻拳，拳心向上收回腰侧。左右交替进行。",
+    keyPoints:[
+      "马步蹲稳，下盘如磐石",
+      "握拳紧实，拇指压于食指中指之上",
+      "冲拳迅猛有力，力达拳面",
+      "怒目圆睁，注视冲出之拳",
+      "冲拳时旋臂，拳心从向下转为向上",
+      "收拳时如拉弓，蓄势待发"
+    ],
+    breathing:"冲拳时迅猛呼气，发力瞬间气贯拳面；收拳时缓缓吸气，蓄气于丹田。左右交替。",
+    benefits:[
+      "增强全身气力，振奋精神",
+      "疏肝理气，发泄郁怒",
+      "锻炼上肢爆发力和握力",
+      "强健下肢马步稳定性",
+      "怒目可疏肝明目，改善视力疲劳"
+    ],
+    errors:[
+      "冲拳无力，缺少爆发力",
+      "怒目不自然，过于紧张",
+      "马步不够低或不够稳",
+      "收拳时松散，缺少蓄力感",
+      "冲拳方向偏斜，不正对前方"
+    ],
+    tip:"想象自己是一位武林高手，拳出如风，势不可挡。怒目不是愤怒，而是精气神的外发。冲拳时要气贯拳面，收拳时要蓄势如弓。",
+    seasonTip:"春季肝气升发，怒目可疏肝明目。但注意练后要配合深呼吸放松，避免肝气过亢。",
+    poseType:"horse_stance_punch"
+  },
+  {
+    id:8, name:"背后七颠百病消", short:"七颠", diff:"★☆☆☆☆",
+    meridian:"督脉·全身", duration:"36秒", breaths:"7次颠动",
+    desc:"自然站立，两脚并拢。脚跟缓缓提起，以前脚掌支撑，头向上顶，身体拔长。然后脚跟下落，震动着地，同时全身放松。如此颠动七次，收功归元。",
+    keyPoints:[
+      "提踵时头向上顶，如悬丝吊顶",
+      "身体拔长，脊柱节节拉开",
+      "以前脚掌支撑，保持平衡",
+      "下落时脚跟震地，但不要过重",
+      "下落时全身放松，震动传导全身",
+      "七次颠动后静立收功，气归丹田"
+    ],
+    breathing:"提踵时缓缓吸气，气升至头顶；下落时缓缓呼气，气沉丹田。一提一落为一个完整呼吸。",
+    benefits:[
+      "震动全身，疏通气血经络",
+      "调理督脉，振奋阳气",
+      "放松全身肌肉，消除疲劳",
+      "收功归元，将前七式功效归聚",
+      "百病消散，全身舒畅"
+    ],
+    errors:[
+      "颠动过快，缺少节奏",
+      "提踵高度不够，身体未拔长",
+      "下落不震足，缺少震动感",
+      "颠动时身体不稳，左右摇晃",
+      "结束后匆忙离开，未收功"
+    ],
+    tip:"这是八段锦的收功式，如同乐曲的终章。提踵时如气球升空，轻盈拔长；下落时如泰山落地，沉稳震动。七次颠动，百病消散，全身通透。",
+    seasonTip:"四季皆宜，作为八段锦的收功式。颠动后静立片刻，感受气血在全身流通的温暖。",
+    poseType:"toe_stand"
+  }
+];
+
+// ===== SVG 姿势图生成 =====
+function getPoseSVG(type){
+  const c = '#d4af37'; // 线条颜色
+  const f = 'rgba(212,175,55,0.08)'; // 填充色
+  const w = 180, h = 220;
+  const cx = w/2;
+
+  const head = (x,y,r=14) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${c}" stroke-width="2"/>`;
+  const line = (x1,y1,x2,y2,sw=3) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${sw}" stroke-linecap="round"/>`;
+  const limb = (x1,y1,x2,y2,sw=4) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" opacity="0.85"/>`;
+
+  switch(type){
+    case 'arms_up': // 两手托天
+      return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+        ${head(cx,40)}
+        ${line(cx,54,cx,110,4)}
+        ${limb(cx,65,cx-35,20)}
+        ${limb(cx,65,cx+35,20)}
+        ${limb(cx,62,cx-30,18)}
+        ${limb(cx,62,cx+30,18)}
+        ${limb(cx,110,cx-12,170)}
+        ${limb(cx,110,cx+12,170)}
+        <line x1="${cx-25}" y1="170" x2="${cx+25}" y2="170" stroke="${c}" stroke-width="3" stroke-linecap="round"/>
+        <path d="M ${cx-40} 15 Q ${cx} 5 ${cx+40} 15" stroke="${c}" stroke-width="1.5" fill="none" opacity="0.4" stroke-dasharray="3,3"/>
+        <text x="${cx}" y="210" text-anchor="middle" fill="${c}" font-size="10" opacity="0.5">↑ 托天</text>
+      </svg>`;
+
+    case 'bow_draw': // 开弓射雕
+      return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+        ${head(cx+15,45)}
+        ${line(cx+15,59,cx+15,110,4)}
+        ${limb(cx+15,70,cx+75,60)}  <!-- 推手 -->
+        ${limb(cx+15,70,cx-20,60)}  <!-- 拉弓手 -->
+        <path d="M ${cx-25} 40 Q ${cx-50} 75 ${cx-25} 110" stroke="${c}" stroke-width="2" fill="none" opacity="0.5" stroke-dasharray="4,3"/>
+        ${limb(cx+15,110,cx-20,165)}
+        ${limb(cx+15,110,cx+50,165)}
+        <line x1="${cx-30}" y1="165" x2="${cx+60}" y2="165" stroke="${c}" stroke-width="3" stroke-linecap="round"/>
+        <text x="${cx}" y="210" text-anchor="middle" fill="${c}" font-size="10" opacity="0.5">→ 开弓</text>
+      </svg>`;
+
+    case 'one_up_one_down': // 单举
+      return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+        ${head(cx,40)}
+        ${line(cx,54,cx,115,4)}
+        ${limb(cx,65,cx,15)}     <!-- 上举手 -->
+        ${limb(cx,65,cx+28,18)}  <!-- 上举副 -->
+        ${limb(cx,68,cx-25,120)} <!-- 下按手 -->
+        ${limb(cx,115,cx-12,170)}
+        ${limb(cx,115,cx+12,170)}
+        <line x1="${cx-25}" y1="170" x2="${cx+25}" y2="170" stroke="${c}" stroke-width="3" stroke-linecap="round"/>
+        <text x="20" y="20" fill="${c}" font-size="14" opacity="0.5">↑</text>
+        <text x="${cx-40}" y="135" fill="${c}" font-size="14" opacity="0.5">↓</text>
+        <text x="${cx}" y="210" text-anchor="middle" fill="${c}" font-size="10" opacity="0.5">天地对拔</text>
+      </svg>`;
+
+    case 'head_turn': // 后瞧
+      return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+        ${head(cx-12,40)}
+        ${line(cx-12,54,cx,115,4)}
+        <path d="M ${cx-12} 40 Q ${cx-30} 35 ${cx-35} 50" stroke="${c}" stroke-width="1.5" fill="none" opacity="0.4"/>
+        <text x="${cx-50}" y="30" fill="${c}" font-size="10" opacity="0.5">←目视</text>
+        ${limb(cx,70,cx-25,130)}
+        ${limb(cx,70,cx+25,130)}
+        ${limb(cx,115,cx-12,170)}
+        ${limb(cx,115,cx+12,170)}
+        <line x1="${cx-25}" y1="170" x2="${cx+25}" y2="170" stroke="${c}" stroke-width="3" stroke-linecap="round"/>
+        <text x="${cx}" y="210" text-anchor="middle" fill="${c}" font-size="10" opacity="0.5">← 后瞧</text>
+      </svg>`;
+
+    case 'horse_stance_sway': // 摇头摆尾
+      return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+        ${head(cx-15,50)}
+        <path d="M ${cx-15} 50 Q ${cx-5} 55 ${cx} 60" stroke="${c}" stroke-width="1.5" fill="none" opacity="0.4"/>
+        ${line(cx,60,cx,100,4)}
+        ${limb(cx,75,cx-30,90)}  <!-- 扶膝左手 -->
+        ${limb(cx,75,cx+30,90)}  <!-- 扶膝右手 -->
+        <path d="M ${cx-35} 130 Q ${cx-25} 100 ${cx} 100" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.85"/>
+        <path d="M ${cx+35} 130 Q ${cx+25} 100 ${cx} 100" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.85"/>
+        <line x1="${cx-40}" y1="130" x2="${cx+40}" y2="130" stroke="${c}" stroke-width="3" stroke-linecap="round"/>
+        <path d="M ${cx} 100 Q ${cx+15} 115 ${cx+20} 130" stroke="${c}" stroke-width="1.5" fill="none" opacity="0.3" stroke-dasharray="3,3"/>
+        <text x="${cx}" y="210" text-anchor="middle" fill="${c}" font-size="10" opacity="0.5">↔ 摇摆</text>
+      </svg>`;
+
+    case 'bend_forward': // 攀足
+      return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+        ${head(cx,80)}
+        ${line(cx,94,cx,130,4)}
+        ${limb(cx,100,cx-30,130)}
+        ${limb(cx,100,cx+30,130)}
+        ${limb(cx,130,cx-15,175)}
+        ${limb(cx,130,cx+15,175)}
+        <line x1="${cx-25}" y1="175" x2="${cx+25}" y2="175" stroke="${c}" stroke-width="3" stroke-linecap="round"/>
+        <path d="M ${cx-30} 130 Q ${cx-20} 155 ${cx-15} 172" stroke="${c}" stroke-width="1.5" fill="none" opacity="0.4" stroke-dasharray="3,3"/>
+        <path d="M ${cx+30} 130 Q ${cx+20} 155 ${cx+15} 172" stroke="${c}" stroke-width="1.5" fill="none" opacity="0.4" stroke-dasharray="3,3"/>
+        <text x="${cx}" y="210" text-anchor="middle" fill="${c}" font-size="10" opacity="0.5">↓ 攀足</text>
+      </svg>`;
+
+    case 'horse_stance_punch': // 攒拳
+      return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+        ${head(cx,40)}
+        <circle cx="${cx}" cy="40" r="16" fill="none" stroke="${c}" stroke-width="1" opacity="0.3" stroke-dasharray="2,2"/>
+        ${line(cx,54,cx,110,4)}
+        <rect x="${cx-8}" y="62" width="16" height="14" rx="3" fill="${f}" stroke="${c}" stroke-width="2"/> <!-- 左拳腰间 -->
+        ${limb(cx+8,70,cx+60,65)} <!-- 冲拳臂 -->
+        <rect x="${cx+52}" y="58" width="16" height="14" rx="3" fill="${f}" stroke="${c}" stroke-width="2.5"/> <!-- 冲出的拳 -->
+        <path d="M ${cx+58} 55 L ${cx+62} 50 L ${cx+66} 55" stroke="${c}" stroke-width="1.5" fill="none" opacity="0.6"/>
+        <path d="M ${cx-35} 125 Q ${cx-25} 110 ${cx} 110" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.85"/>
+        <path d="M ${cx+35} 125 Q ${cx+25} 110 ${cx} 110" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.85"/>
+        <line x1="${cx-40}" y1="125" x2="${cx+40}" y2="125" stroke="${c}" stroke-width="3" stroke-linecap="round"/>
+        <text x="${cx}" y="210" text-anchor="middle" fill="${c}" font-size="10" opacity="0.5">→ 冲拳怒目</text>
+      </svg>`;
+
+    case 'toe_stand': // 七颠
+      return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+        ${head(cx,30)}
+        ${line(cx,44,cx,120,4)}
+        ${limb(cx,60,cx-20,110)}
+        ${limb(cx,60,cx+20,110)}
+        ${limb(cx,120,cx-8,175)}
+        ${limb(cx,120,cx+8,175)}
+        <path d="M ${cx-12} 175 L ${cx-12} 182 L ${cx-18} 188" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M ${cx+12} 175 L ${cx+12} 182 L ${cx+18} 188" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <line x1="${cx-18}" y1="188" x2="${cx+18}" y2="188" stroke="${c}" stroke-width="3" stroke-linecap="round"/>
+        <path d="M ${cx} 25 Q ${cx-5} 15 ${cx}" stroke="${c}" stroke-width="1" fill="none" opacity="0.3" stroke-dasharray="2,2"/>
+        <text x="${cx}" y="20" fill="${c}" font-size="10" opacity="0.5">↑ 提踵</text>
+        <text x="${cx}" y="210" text-anchor="middle" fill="${c}" font-size="10" opacity="0.5">颠足收功</text>
+      </svg>`;
+
+    default:
+      return `<svg viewBox="0 0 ${w} ${h}"><text x="${cx}" y="${h/2}" text-anchor="middle" fill="${c}" font-size="14">姿势图</text></svg>`;
+  }
+}
+
+// ===== 渲染逻辑 =====
+let currentIndex = 0;
+
+function renderMenu(){
+  const list = document.getElementById('menu-list');
+  list.innerHTML = '';
+  MOVEMENTS.forEach((m, i) => {
+    const item = document.createElement('div');
+    item.className = 'menu-item' + (i === currentIndex ? ' active' : '');
+    item.innerHTML = `
+      <div class="num">${m.id}</div>
+      <div class="info">
+        <div class="name">${m.name}</div>
+        <div class="tags">${m.meridian} · ${m.duration}</div>
+      </div>
+      <div class="diff">${m.diff}</div>
+    `;
+    item.addEventListener('click', () => {
+      currentIndex = i;
+      renderMenu();
+      renderContent();
+    });
+    list.appendChild(item);
+  });
+}
+
+function renderContent(){
+  const m = MOVEMENTS[currentIndex];
+  const inner = document.getElementById('content-inner');
+
+  const prevM = currentIndex > 0 ? MOVEMENTS[currentIndex-1] : null;
+  const nextM = currentIndex < MOVEMENTS.length-1 ? MOVEMENTS[currentIndex+1] : null;
+
+  inner.innerHTML = `
+    <div class="content-inner anim">
+      <!-- 标题 -->
+      <div class="move-header">
+        <div class="big-num">${String(m.id).padStart(2,'0')}</div>
+        <div class="title-block">
+          <h1>${m.name}</h1>
+          <div class="meta">
+            <span class="pill">经络：${m.meridian}</span>
+            <span class="pill">时长：${m.duration}</span>
+            <span class="pill">${m.breaths}</span>
+            <span class="pill">难度：${m.diff}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 姿势图 + 描述 -->
+      <div class="pose-section">
+        <div class="pose-diagram">
+          <div class="svg-wrap">${getPoseSVG(m.poseType)}</div>
+          <div class="caption">第${m.id}式 · ${m.short}式</div>
+          <div class="step-dots">
+            ${MOVEMENTS.map((_,i) => `<div class="dot ${i===currentIndex?'active':''}"></div>`).join('')}
+          </div>
+        </div>
+        <div class="pose-desc">
+          <div class="desc-text">${m.desc}</div>
+        </div>
+      </div>
+
+      <!-- 动作要点 + 呼吸方法 -->
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="card-title">
+            <div class="icon" style="background:rgba(212,175,55,0.15);color:#FFD700">要</div>
+            动作要点
+          </div>
+          <ul>${m.keyPoints.map(k => `<li>${k}</li>`).join('')}</ul>
+        </div>
+        <div class="info-card">
+          <div class="card-title">
+            <div class="icon" style="background:rgba(100,180,255,0.15);color:#6CB4FF">息</div>
+            呼吸方法
+          </div>
+          <div class="single-text">${m.breathing}</div>
+        </div>
+      </div>
+
+      <!-- 养生功效 + 经络 -->
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="card-title">
+            <div class="icon" style="background:rgba(74,124,74,0.15);color:#6A9C6A">效</div>
+            养生功效
+          </div>
+          <ul>${m.benefits.map(b => `<li>${b}</li>`).join('')}</ul>
+        </div>
+        <div class="info-card">
+          <div class="card-title">
+            <div class="icon" style="background:rgba(139,37,0,0.15);color:#C75050">忌</div>
+            常见错误
+          </div>
+          <ul>${m.errors.map(e => `<li>${e}</li>`).join('')}</ul>
+        </div>
+      </div>
+
+      <!-- 练习技巧 -->
+      <div class="tip-box">
+        <div class="tip-icon">💡</div>
+        <div class="tip-content">
+          <div class="tip-label">练习技巧</div>
+          <div class="tip-text">${m.tip}</div>
+        </div>
+      </div>
+
+      <!-- 节气养生 -->
+      <div class="seasonal-bar">
+        <div class="season-icon" style="background:rgba(74,124,74,0.2)">🌿</div>
+        <div class="season-text">
+          <div class="label">节气养生建议</div>
+          <div class="content">${m.seasonTip}</div>
+        </div>
+      </div>
+
+      <!-- 底部导航 -->
+      <div class="bottom-nav">
+        <div class="nav-btn" ${!prevM ? 'style="opacity:0.3;pointer-events:none"' : ''} onclick="navTo(${currentIndex-1})">
+          <span class="arrow">←</span>
+          <div>
+            <div class="label">上一式</div>
+            <div class="name">${prevM ? prevM.short + '式' : '已是第一式'}</div>
+          </div>
+        </div>
+        <div class="nav-btn right" ${!nextM ? 'style="opacity:0.3;pointer-events:none"' : ''} onclick="navTo(${currentIndex+1})">
+          <div style="text-align:right">
+            <div class="label">下一式</div>
+            <div class="name">${nextM ? nextM.short + '式' : '已是最后一式'}</div>
+          </div>
+          <span class="arrow">→</span>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // 重置动画
+  inner.classList.remove('anim');
+  void inner.offsetWidth;
+  inner.classList.add('anim');
+}
+
+function navTo(idx){
+  if(idx < 0 || idx >= MOVEMENTS.length) return;
+  currentIndex = idx;
+  if (window.AudioExperience) AudioExperience.playMovement(idx + 1);
+  renderMenu();
+  renderContent();
+  document.getElementById('content').scrollTop = 0;
+  if (window.FairyVoice) FairyVoice.showGuideMovement(currentIndex + 1);
+}
+
+// 键盘导航
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'ArrowDown' || e.key === 'ArrowRight'){
+    e.preventDefault();
+    navTo(currentIndex + 1);
+  } else if(e.key === 'ArrowUp' || e.key === 'ArrowLeft'){
+    e.preventDefault();
+    navTo(currentIndex - 1);
+  }
+});
+
+// 初始化
+renderMenu();
+renderContent();
+</script>
+
+<script src="js/polished-audio.js"></script>
+<script src="js/fairy-voice.js"></script></body>
+</html>

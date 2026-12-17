@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>二十四节气·八段锦 · 寓教于乐科普堂</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#d4af37;--gold-l:#ffd700;--gold-d:#b8860b;
+  --bg:#1a0f0a;--bg2:#2d1810;--bg3:#3d2218;--bg4:#4a2a1a;
+  --cream:#f5e6d3;--text:#c8a951;--text-d:#8a7355;--text-l:#e8d5a0;
+  --red:#8B2500;--red-l:#c44;--jade:#4A7C4A;--jade-l:#6a9c6a;
+  --blue:#3a6a8a;--purple:#6a4a7a;
+}
+html,body{width:100%;height:100%;overflow-y:auto;font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",serif;background:var(--bg);color:var(--text);user-select:none}
+
+/* ===== 顶部导航 ===== */
+#topbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;height:56px;
+  background:rgba(26,15,10,0.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(212,175,55,0.15);
+}
+#topbar .brand{display:flex;align-items:center;gap:10px}
+#topbar .brand .icon{
+  width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold-d),var(--gold-l));
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;color:var(--bg);font-weight:700;
+}
+#topbar .brand .title{font-size:15px;color:var(--gold-l);letter-spacing:2px;font-weight:600}
+#topbar .brand .sub{font-size:10px;color:var(--text-d);letter-spacing:1px}
+
+#tabs{display:flex;gap:2px}
+.tab{
+  padding:8px 16px;font-size:13px;color:var(--text-d);
+  cursor:pointer;border-radius:6px 6px 0 0;
+  transition:all 0.25s;letter-spacing:1px;
+  border-bottom:2px solid transparent;
+}
+.tab:hover{color:var(--text);background:rgba(212,175,55,0.05)}
+.tab.active{color:var(--gold-l);border-bottom-color:var(--gold-l);background:rgba(212,175,55,0.08)}
+
+#score-display{
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;color:var(--gold-l);
+}
+#score-display .coin{
+  width:20px;height:20px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold-l),var(--gold-d));
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;color:var(--bg);font-weight:700;
+}
+#score-display .val{font-weight:600;min-width:30px;text-align:right}
+
+/* ===== 主容器 ===== */
+#main{padding-top:56px;min-height:100vh}
+
+.panel{display:none;padding:24px 32px;max-width:1200px;margin:0 auto}
+.panel.active{display:block;animation:fadeIn 0.4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== 节气轮盘 ===== */
+.section-title{
+  font-size:20px;color:var(--gold-l);letter-spacing:3px;
+  margin-bottom:6px;font-weight:600;
+}
+.section-desc{font-size:12px;color:var(--text-d);margin-bottom:20px;letter-spacing:1px}
+
+.wheel-container{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;justify-content:center}
+#wheel-wrap{position:relative;width:380px;height:380px;flex-shrink:0}
+#wheel-svg{width:100%;height:100%;filter:drop-shadow(0 0 20px rgba(212,175,55,0.1))}
+.wheel-center{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:100px;height:100px;border-radius:50%;
+  background:radial-gradient(circle,var(--bg3),var(--bg));
+  border:2px solid rgba(212,175,55,0.3);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+}
+.wheel-center .season-icon{font-size:28px;margin-bottom:2px}
+.wheel-center .season-name{font-size:12px;color:var(--gold-l);letter-spacing:1px}
+.wheel-center .season-pinyin{font-size:8px;color:var(--text-d)}
+
+.term-arc{cursor:pointer;transition:all 0.25s}
+.term-arc:hover{filter:brightness(1.3)}
+.term-arc.active{filter:brightness(1.5) drop-shadow(0 0 8px rgba(255,215,0,0.4))}
+
+/* 节气详情面板 */
+#term-detail{
+  flex:1;min-width:300px;max-width:500px;
+  background:linear-gradient(160deg,var(--bg3),var(--bg2));
+  border:1px solid rgba(212,175,55,0.15);
+  border-radius:12px;padding:24px;
+}
+#term-detail .td-header{
+  display:flex;align-items:baseline;gap:12px;
+  margin-bottom:16px;padding-bottom:14px;
+  border-bottom:1px solid rgba(212,175,55,0.1);
+}
+#term-detail .td-name{font-size:28px;color:var(--gold-l);font-weight:700;letter-spacing:4px}
+#term-detail .td-pinyin{font-size:14px;color:var(--text-d)}
+#term-detail .td-meta{display:flex;gap:8px;margin-left:auto}
+#term-detail .td-badge{
+  padding:3px 10px;border-radius:12px;font-size:11px;
+  background:rgba(212,175,55,0.1);color:var(--gold);border:1px solid rgba(212,175,55,0.2);
+}
+#term-detail .td-row{display:flex;gap:12px;margin-bottom:10px}
+#term-detail .td-label{
+  min-width:70px;font-size:12px;color:var(--text-d);
+  flex-shrink:0;padding-top:2px;
+}
+#term-detail .td-value{font-size:13px;color:var(--text-l);line-height:1.7}
+#term-detail .td-desc{
+  font-size:13px;color:var(--cream);line-height:1.8;
+  margin:12px 0;padding:12px 16px;
+  background:rgba(212,175,55,0.04);border-radius:8px;
+  border-left:3px solid var(--gold-d);
+}
+#term-detail .td-health{
+  display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;
+}
+#term-detail .td-health-item{
+  padding:6px 12px;border-radius:8px;font-size:12px;
+  background:rgba(74,124,74,0.15);color:var(--jade-l);
+  border:1px solid rgba(74,124,74,0.2);
+}
+#term-detail .td-baduanjin{
+  margin-top:14px;padding:14px;
+  background:rgba(139,37,0,0.1);border-radius:8px;
+  border:1px solid rgba(196,68,68,0.15);
+}
+#term-detail .td-baduanjin-title{
+  font-size:12px;color:var(--red-l);margin-bottom:6px;letter-spacing:1px;
+}
+#term-detail .td-baduanjin-text{font-size:13px;color:var(--text-l);line-height:1.7}
+
+/* ===== 知识卡片（翻转） ===== */
+.cards-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:16px;margin-top:16px;
+}
+.flip-card{
+  perspective:1000px;height:220px;cursor:pointer;
+}
+.flip-card-inner{
+  position:relative;width:100%;height:100%;
+  transition:transform 0.6s;transform-style:preserve-3d;
+}
+.flip-card.flipped .flip-card-inner{transform:rotateY(180deg)}
+.flip-card-front,.flip-card-back{
+  position:absolute;width:100%;height:100%;
+  backface-visibility:hidden;border-radius:12px;
+  padding:20px;display:flex;flex-direction:column;
+}
+.flip-card-front{
+  background:linear-gradient(160deg,var(--bg3),var(--bg2));
+  border:1px solid rgba(212,175,55,0.15);
+}
+.flip-card-back{
+  background:linear-gradient(160deg,var(--bg4),var(--bg3));
+  border:1px solid rgba(212,175,55,0.25);
+  transform:rotateY(180deg);
+}
+.fc-icon{font-size:36px;margin-bottom:8px}
+.fc-title{font-size:16px;color:var(--gold-l);font-weight:600;letter-spacing:2px;margin-bottom:6px}
+.fc-subtitle{font-size:11px;color:var(--text-d);letter-spacing:1px}
+.fc-hint{margin-top:auto;font-size:11px;color:var(--text-d);text-align:center;opacity:0.6}
+.fc-back-title{font-size:14px;color:var(--gold-l);font-weight:600;margin-bottom:8px;letter-spacing:1px}
+.fc-back-text{font-size:12px;color:var(--text-l);line-height:1.8;flex:1}
+
+/* ===== 趣味问答 ===== */
+#quiz-area{
+  background:linear-gradient(160deg,var(--bg3),var(--bg2));
+  border:1px solid rgba(212,175,55,0.15);
+  border-radius:16px;padding:32px;max-width:700px;margin:0 auto;
+}
+.quiz-progress{
+  display:flex;align-items:center;gap:8px;margin-bottom:20px;
+}
+.quiz-progress-bar{
+  flex:1;height:6px;background:rgba(212,175,55,0.1);
+  border-radius:3px;overflow:hidden;
+}
+.quiz-progress-fill{
+  height:100%;background:linear-gradient(90deg,var(--gold-d),var(--gold-l));
+  border-radius:3px;transition:width 0.4s;width:0%;
+}
+.quiz-progress-text{font-size:12px;color:var(--text-d);white-space:nowrap}
+.quiz-question{
+  font-size:18px;color:var(--gold-l);line-height:1.6;
+  margin-bottom:24px;text-align:center;letter-spacing:1px;
+}
+.quiz-options{display:flex;flex-direction:column;gap:10px}
+.quiz-option{
+  padding:14px 20px;border-radius:10px;cursor:pointer;
+  background:rgba(212,175,55,0.05);border:1px solid rgba(212,175,55,0.1);
+  font-size:14px;color:var(--text-l);transition:all 0.25s;
+  display:flex;align-items:center;gap:12px;letter-spacing:1px;
+}
+.quiz-option:hover{background:rgba(212,175,55,0.1);border-color:rgba(212,175,55,0.3);transform:translateX(4px)}
+.quiz-option .opt-letter{
+  width:28px;height:28px;border-radius:50%;
+  background:rgba(212,175,55,0.1);display:flex;
+  align-items:center;justify-content:center;
+  font-size:12px;font-weight:600;color:var(--text-d);flex-shrink:0;
+  transition:all 0.25s;
+}
+.quiz-option:hover .opt-letter{background:rgba(212,175,55,0.2);color:var(--gold)}
+.quiz-option.correct{
+  background:rgba(74,124,74,0.2);border-color:rgba(106,156,106,0.4);
+}
+.quiz-option.correct .opt-letter{background:var(--jade);color:#fff}
+.quiz-option.wrong{
+  background:rgba(139,37,0,0.2);border-color:rgba(196,68,68,0.4);
+}
+.quiz-option.wrong .opt-letter{background:var(--red);color:#fff}
+.quiz-option.disabled{pointer-events:none;opacity:0.6}
+.quiz-option.disabled.correct,.quiz-option.disabled.wrong{opacity:1}
+
+.quiz-feedback{
+  margin-top:16px;padding:16px;border-radius:10px;
+  display:none;animation:fadeIn 0.3s;
+}
+.quiz-feedback.show{display:block}
+.quiz-feedback.correct{background:rgba(74,124,74,0.12);border:1px solid rgba(106,156,106,0.2)}
+.quiz-feedback.wrong{background:rgba(139,37,0,0.12);border:1px solid rgba(196,68,68,0.2)}
+.quiz-feedback .fb-title{font-size:14px;font-weight:600;margin-bottom:6px;letter-spacing:1px}
+.quiz-feedback.correct .fb-title{color:var(--jade-l)}
+.quiz-feedback.wrong .fb-title{color:var(--red-l)}
+.quiz-feedback .fb-text{font-size:13px;color:var(--text-l);line-height:1.7}
+.quiz-next-btn{
+  margin-top:14px;padding:10px 28px;border-radius:8px;
+  background:linear-gradient(135deg,var(--gold-d),var(--gold-l));
+  color:var(--bg);font-size:14px;font-weight:600;cursor:pointer;
+  border:none;letter-spacing:2px;transition:all 0.2s;
+  display:none;
+}
+.quiz-next-btn.show{display:inline-block}
+.quiz-next-btn:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(255,215,0,0.3)}
+
+#quiz-result{display:none;text-align:center;padding:20px}
+#quiz-result.show{display:block}
+#quiz-result .result-score{
+  font-size:48px;color:var(--gold-l);font-weight:700;
+  margin-bottom:8px;
+}
+#quiz-result .result-title{font-size:18px;color:var(--gold-l);margin-bottom:12px;letter-spacing:2px}
+#quiz-result .result-desc{font-size:13px;color:var(--text-l);line-height:1.8;margin-bottom:20px}
+#quiz-result .restart-btn{
+  padding:10px 28px;border-radius:8px;
+  background:rgba(212,175,55,0.15);color:var(--gold-l);
+  font-size:14px;cursor:pointer;border:1px solid rgba(212,175,55,0.3);
+  letter-spacing:2px;transition:all 0.2s;
+}
+#quiz-result .restart-btn:hover{background:rgba(212,175,55,0.25)}
+
+/* ===== 经络图 ===== */
+.meridian-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:16px;margin-top:16px;
+}
+.meridian-card{
+  background:linear-gradient(160deg,var(--bg3),var(--bg2));
+  border:1px solid rgba(212,175,55,0.12);
+  border-radius:12px;padding:18px;
+  transition:all 0.25s;cursor:pointer;
+}
+.meridian-card:hover{border-color:rgba(212,175,55,0.3);transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.3)}
+.mc-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mc-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.mc-name{font-size:15px;color:var(--gold-l);font-weight:600;letter-spacing:1px}
+.mc-time{font-size:11px;color:var(--text-d);margin-left:auto}
+.mc-desc{font-size:12px;color:var(--text-l);line-height:1.7;margin-bottom:8px}
+.mc-organs{display:flex;gap:6px;flex-wrap:wrap}
+.mc-organ{
+  padding:3px 8px;border-radius:6px;font-size:10px;
+  background:rgba(212,175,55,0.08);color:var(--text-d);
+}
+.mc-exercise{
+  margin-top:10px;padding:8px 12px;border-radius:8px;
+  background:rgba(139,37,0,0.08);font-size:11px;color:var(--red-l);
+  border:1px solid rgba(196,68,68,0.1);
+}
+
+/* ===== 趣味知识画廊 ===== */
+.fact-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:14px;margin-top:16px;
+}
+.fact-card{
+  background:linear-gradient(160deg,var(--bg3),var(--bg2));
+  border:1px solid rgba(212,175,55,0.1);
+  border-radius:10px;padding:16px;
+  position:relative;overflow:hidden;
+  transition:all 0.25s;
+}
+.fact-card:hover{border-color:rgba(212,175,55,0.25);transform:scale(1.02)}
+.fact-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold-l),transparent);
+  opacity:0;transition:opacity 0.25s;
+}
+.fact-card:hover::before{opacity:1}
+.fc-num{
+  position:absolute;top:8px;right:12px;
+  font-size:36px;color:rgba(212,175,55,0.08);font-weight:700;
+}
+.fc-cat{font-size:10px;color:var(--gold-d);letter-spacing:2px;margin-bottom:6px}
+.fc-fact{font-size:13px;color:var(--text-l);line-height:1.7}
+
+/* ===== 节气养生时间轴 ===== */
+.timeline{
+  position:relative;padding-left:30px;margin-top:20px;
+}
+.timeline::before{
+  content:'';position:absolute;left:8px;top:0;bottom:0;
+  width:2px;background:linear-gradient(180deg,var(--gold-d),transparent);
+}
+.tl-item{
+  position:relative;margin-bottom:20px;padding-left:20px;
+}
+.tl-item::before{
+  content:'';position:absolute;left:-26px;top:4px;
+  width:12px;height:12px;border-radius:50%;
+  background:var(--bg3);border:2px solid var(--gold-d);
+  transition:all 0.25s;
+}
+.tl-item:hover::before{background:var(--gold-l);box-shadow:0 0 10px rgba(255,215,0,0.4)}
+.tl-season{font-size:14px;color:var(--gold-l);font-weight:600;letter-spacing:2px;margin-bottom:4px}
+.tl-text{font-size:12px;color:var(--text-l);line-height:1.7}
+.tl-baduanjin{font-size:11px;color:var(--red-l);margin-top:4px}
+
+/* ===== 滚动条 ===== */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:rgba(212,175,55,0.2);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:rgba(212,175,55,0.4)}
+
+/* ===== 响应式 ===== */
+@media(max-width:768px){
+  .panel{padding:16px}
+  #tabs{display:none}
+  .wheel-container{flex-direction:column;align-items:center}
+  #term-detail{max-width:380px}
+}
+</style>
+<link rel="stylesheet" href="css/polished-audio-only.css"></head>
+<body>
+
+<!-- ===== 顶部导航 ===== -->
+<div id="topbar">
+  <div class="brand">
+    <div class="icon">节</div>
+    <div>
+      <div class="title">节气八段锦 · 科普堂</div>
+      <div class="sub">寓教于乐 · 学练相长</div>
+    </div>
+  </div>
+  <div id="tabs">
+    <div class="tab active" data-tab="wheel">节气轮盘</div>
+    <div class="tab" data-tab="cards">知识卡片</div>
+    <div class="tab" data-tab="quiz">趣味问答</div>
+    <div class="tab" data-tab="meridian">经络图谱</div>
+    <div class="tab" data-tab="facts">趣味百科</div>
+    <div class="tab" data-tab="timeline">四季养生</div>
+  </div>
+  <div id="score-display">
+    <a href="home.html" style="font-size:12px;color:var(--gold-l);text-decoration:none;margin-right:8px;letter-spacing:1px">🏠 首页</a>
+    <a href="baduanjin-guide.html" style="font-size:12px;color:var(--text-d);text-decoration:none;margin-right:8px;letter-spacing:1px">动作详解 →</a>
+    <a href="index.html" style="font-size:12px;color:var(--red-l);text-decoration:none;margin-right:8px;letter-spacing:1px">VR场景 →</a>
+    <div class="coin">福</div>
+    <span>福气值</span>
+    <span class="val" id="score-val">0</span>
+  </div>
+</div>
+
+<div id="main">
+
+<!-- ===== 1. 节气轮盘 ===== -->
+<div class="panel active" id="panel-wheel">
+  <div class="section-title">二十四节气交互轮盘</div>
+  <div class="section-desc">点击轮盘上的节气名称，查看物候特征、养生要点与八段锦推荐式</div>
+  <div class="wheel-container">
+    <div id="wheel-wrap">
+      <svg id="wheel-svg" viewBox="0 0 400 400"></svg>
+      <div class="wheel-center" id="wheel-center">
+        <div class="season-icon" id="season-icon">春</div>
+        <div class="season-name" id="season-name">立春</div>
+        <div class="season-pinyin" id="season-pinyin">Lì Chūn</div>
+      </div>
+    </div>
+    <div id="term-detail">
+      <div class="td-header">
+        <div class="td-name" id="td-name">立春</div>
+        <div class="td-pinyin" id="td-pinyin">Lì Chūn</div>
+        <div class="td-meta">
+          <span class="td-badge" id="td-season">春季</span>
+          <span class="td-badge" id="td-order">第1节气</span>
+        </div>
+      </div>
+      <div class="td-desc" id="td-desc">万物复苏，春气始至</div>
+      <div class="td-row">
+        <div class="td-label">物候</div>
+        <div class="td-value" id="td-phenology">东风解冻，蛰虫始振，鱼陟负冰</div>
+      </div>
+      <div class="td-row">
+        <div class="td-label">气候</div>
+        <div class="td-value" id="td-climate">气温回升，冰雪消融，春风拂面</div>
+      </div>
+      <div class="td-row">
+        <div class="td-label">农事</div>
+        <div class="td-value" id="td-farming">春耕开始，备种施肥</div>
+      </div>
+      <div class="td-row">
+        <div class="td-label">饮食</div>
+        <div class="td-value" id="td-diet">宜食春饼、春卷，辛甘发散之品</div>
+      </div>
+      <div class="td-row">
+        <div class="td-label">起居</div>
+        <div class="td-value" id="td-living">夜卧早起，广步于庭，被发缓形</div>
+      </div>
+      <div class="td-health" id="td-health"></div>
+      <div class="td-baduanjin">
+        <div class="td-baduanjin-title">八段锦推荐</div>
+        <div class="td-baduanjin-text" id="td-baduanjin">春生之时，宜舒展肝胆，多做「左右开弓似射雕」以疏肝理气，「两手托天理三焦」以调畅气机</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 2. 知识卡片 ===== -->
+<div class="panel" id="panel-cards">
+  <div class="section-title">翻转知识卡 · 点击翻面查看详解</div>
+  <div class="section-desc">涵盖八段锦历史、中医原理、节气文化，每张卡片正面提问，背面解答</div>
+  <div class="cards-grid" id="cards-grid"></div>
+</div>
+
+<!-- ===== 3. 趣味问答 ===== -->
+<div class="panel" id="panel-quiz">
+  <div class="section-title">趣味问答闯关</div>
+  <div class="section-desc">共 10 题，涵盖节气知识与八段锦要点，答对获福气值，寓教于乐</div>
+  <div id="quiz-area">
+    <div id="quiz-main">
+      <div class="quiz-progress">
+        <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="qpf"></div></div>
+        <div class="quiz-progress-text" id="qpt">第 1 / 10 题</div>
+      </div>
+      <div class="quiz-question" id="qq"></div>
+      <div class="quiz-options" id="qo"></div>
+      <div class="quiz-feedback" id="qf">
+        <div class="fb-title" id="qft"></div>
+        <div class="fb-text" id="qftx"></div>
+      </div>
+      <button class="quiz-next-btn" id="qnb">下一题 →</button>
+    </div>
+    <div id="quiz-result">
+      <div class="result-score" id="rs">0 / 10</div>
+      <div class="result-title" id="rt">闯关完成</div>
+      <div class="result-desc" id="rd"></div>
+      <button class="restart-btn" id="restart-btn">再来一局</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 4. 经络图谱 ===== -->
+<div class="panel" id="panel-meridian">
+  <div class="section-title">十二经络与八段锦对应图谱</div>
+  <div class="section-desc">每一式八段锦对应特定经络，点击查看经络走向时辰与功效</div>
+  <div class="meridian-grid" id="meridian-grid"></div>
+</div>
+
+<!-- ===== 5. 趣味百科 ===== -->
+<div class="panel" id="panel-facts">
+  <div class="section-title">节气与八段锦趣味百科</div>
+  <div class="section-desc">冷知识、典故、数据趣闻，涨知识也能很好玩</div>
+  <div class="fact-grid" id="fact-grid"></div>
+</div>
+
+<!-- ===== 6. 四季养生时间轴 ===== -->
+<div class="panel" id="panel-timeline">
+  <div class="section-title">四季养生与八段锦练习时间轴</div>
+  <div class="section-desc">春夏秋冬各季养生重点与对应的八段锦练习建议</div>
+  <div class="timeline" id="timeline"></div>
+</div>
+
+</div>
+
+<script>
+// ===== 数据定义 =====
+
+const SOLAR_TERMS_FULL = [
+  {name:"立春",pinyin:"Lì Chūn",season:"春",seasonCol:"#90C290",order:1,desc:"万物复苏，春气始至",phenology:"东风解冻，蛰虫始振，鱼陟负冰",climate:"气温回升，冰雪消融，春风拂面",farming:"春耕开始，备种施肥",diet:"宜食春饼、春卷，辛甘发散之品",living:"夜卧早起，广步于庭，被发缓形",health:["疏肝理气","养阳生发","戒怒制躁"],baduanjin:"春生之时，宜舒展肝胆，多做「左右开弓似射雕」以疏肝理气，「两手托天理三焦」以调畅气机"},
+  {name:"雨水",pinyin:"Yǔ Shuǐ",season:"春",seasonCol:"#A8C8A8",order:2,desc:"天降甘霖，润泽万物",phenology:"獭祭鱼，候雁北，草木萌动",climate:"降水增多，气温波动",farming:"抢墒播种，春耕忙",diet:"宜食粥养脾胃，少酸增甘",living:"保暖防寒，下厚上薄",health:["健脾祛湿","养肝护脾"],baduanjin:"湿气渐重，多做「调理脾胃须单举」升降气机，健脾化湿"},
+  {name:"惊蛰",pinyin:"Jīng Zhé",season:"春",seasonCol:"#98D898",order:3,desc:"春雷初响，万物萌动",phenology:"桃始华，仓庚鸣，鹰化为鸠",climate:"气温上升，春雷始鸣",farming:"病虫害防治，春播",diet:"宜食梨润肺，清淡为主",living:"早起晒太阳，舒展筋骨",health:["润肺养生","升发阳气"],baduanjin:"阳气升发，多做「两手托天理三焦」助阳气升腾，「左右开弓」展胸舒肝"},
+  {name:"春分",pinyin:"Chūn Fēn",season:"春",seasonCol:"#88C888",order:4,desc:"昼夜平分，春意正浓",phenology:"玄鸟至，雷乃发声，始电",climate:"昼夜等长，气候温和",farming:"春播大忙",diet:"宜食时令蔬菜，养肝为主",living:"调畅情志，保持平和",health:["平衡阴阳","疏肝养血"],baduanjin:"阴阳平衡之时，全套八段锦均宜练习，注重动作对称协调"},
+  {name:"清明",pinyin:"Qīng Míng",season:"春",seasonCol:"#B8D8B8",order:5,desc:"天清地明，气清景明",phenology:"桐始华，田鼠化为鴽，虹始见",climate:"天气晴朗，草木繁茂",farming:"植树造林，采茶",diet:"宜食青团、清明粥",living:"踏青郊游，舒畅情志",health:["疏肝养肺","清心明目"],baduanjin:"多做「五劳七伤往后瞧」舒缓颈肩，放松身心"},
+  {name:"谷雨",pinyin:"Gǔ Yǔ",season:"春",seasonCol:"#A8C8A8",order:6,desc:"雨生百谷，春将尽",phenology:"萍始生，鸣鸠拂其羽，戴胜降于桑",climate:"雨水充沛，湿度增大",farming:"插秧播种",diet:"宜食香椿、新茶",living:"防湿邪，健脾祛湿",health:["健脾祛湿","养胃护肝"],baduanjin:"湿气重，多做「调理脾胃须单举」健脾化湿，「摇头摆尾去心火」除烦"},
+  {name:"立夏",pinyin:"Lì Xià",season:"夏",seasonCol:"#D4A574",order:7,desc:"夏始至也，万物盛长",phenology:"蝼蝈鸣，蚯蚓出，王瓜生",climate:"气温显著升高",farming:"夏收夏种",diet:"宜食清淡，少油腻",living:"晚睡早起，午间小憩",health:["养心安神","清热降火"],baduanjin:"心火渐旺，多做「摇头摆尾去心火」清心安神，「背后七颠百病消」放松全身"},
+  {name:"小满",pinyin:"Xiǎo Mǎn",season:"夏",seasonCol:"#DAA520",order:8,desc:"麦穗渐满，未熟也",phenology:"苦菜秀，靡草死，麦秋至",climate:"气温升高，雨水多",farming:"灌浆期管理",diet:"宜食苦菜清热",living:"忌汗出当风",health:["清热利湿","养阴生津"],baduanjin:"多做「攒拳怒目增气力」振奋心阳，但注意不可过劳"},
+  {name:"芒种",pinyin:"Máng Zhǒng",season:"夏",seasonCol:"#CD853F",order:9,desc:"芒种夏至，仲夏至",phenology:"螳螂生，鵙始鸣，反舌无声",climate:"梅雨季节，闷热",farming:"抢收抢种",diet:"宜食酸甘化阴之品",living:"勤洗澡换衣，防中暑",health:["化湿除烦","养心安神"],baduanjin:"湿热交蒸，多做「摇头摆尾去心火」祛湿除烦，「两手攀足固肾腰」固本"},
+  {name:"夏至",pinyin:"Xià Zhì",season:"夏",seasonCol:"#FFD700",order:10,desc:"日长至极，阳气最盛",phenology:"鹿角解，蝉始鸣，半夏生",climate:"白昼最长，盛夏开始",farming:"田间管理",diet:"宜食面条、绿豆汤",living:"冬至饺子夏至面，午睡养心",health:["养心护阳","冬病夏治"],baduanjin:"阳气最盛，宜「背后七颠百病消」引火归元，不宜剧烈运动"},
+  {name:"小暑",pinyin:"Xiǎo Shǔ",season:"夏",seasonCol:"#FFA500",order:11,desc:"暑气渐盛，未至极",phenology:"温风至，蟋蟀居壁，鹰始击",climate:"炎热但未到顶点",farming:"防旱防涝",diet:"宜食藕、黄鳝",living:"静心少动，防暑降温",health:["消暑利湿","养心安神"],baduanjin:"宜做柔和缓慢的八段锦，以「摇头摆尾去心火」为主，切忌大汗"},
+  {name:"大暑",pinyin:"Dà Shǔ",season:"夏",seasonCol:"#FF4500",order:12,desc:"酷暑炎热，一年最热",phenology:"腐草为萤，土润溽暑，大雨时行",climate:"一年最热时期",farming:"抗旱防涝",diet:"宜食绿豆、西瓜解暑",living:"避免午间外出，多饮水",health:["清热解暑","益气养阴"],baduanjin:"最热时节，以静功为主，可做「背后七颠」微微活动，重在养心安神"},
+  {name:"立秋",pinyin:"Lì Qiū",season:"秋",seasonCol:"#D2691E",order:13,desc:"秋始至也，暑去凉来",phenology:"凉风至，白露生，寒蝉鸣",climate:"暑热渐退，秋凉渐起",farming:"秋收开始",diet:"宜食贴秋膘，润燥之品",living:"早卧早起，与鸡俱兴",health:["润肺养阴","收敛神气"],baduanjin:"秋收时节，多做「五劳七伤往后瞧」放松肩颈，「两手攀足固肾腰」固肾收摄"},
+  {name:"处暑",pinyin:"Chǔ Shǔ",season:"秋",seasonCol:"#CD853F",order:14,desc:"暑气止矣，秋意渐浓",phenology:"鹰乃祭鸟，天地始肃，禾乃登",climate:"暑气消退，秋高气爽",farming:"收割晾晒",diet:"宜食滋阴润燥之品",living:"防秋燥，多饮水",health:["滋阴润燥","养肺生津"],baduanjin:"多做「两手托天理三焦」宣畅气机，展胸利肺"},
+  {name:"白露",pinyin:"Bái Lù",season:"秋",seasonCol:"#F5F5DC",order:15,desc:"露凝而白，秋气渐深",phenology:"鸿雁来，玄鸟归，群鸟养羞",climate:"气温下降，露水增多",farming:"收割晚稻",diet:"宜食梨、百合润肺",living:"白露身不露，注意保暖",health:["润肺防燥","温养脾胃"],baduanjin:"多做「调理脾胃须单举」培土生金，脾肺同调"},
+  {name:"秋分",pinyin:"Qiū Fēn",season:"秋",seasonCol:"#DAA520",order:16,desc:"昼夜平分，秋意正浓",phenology:"雷始收声，蛰虫坯户，水始涸",climate:"昼夜等长，秋意正浓",farming:"秋收大忙",diet:"宜食芝麻、糯米润燥",living:"阴阳平衡，调畅情志",health:["平衡阴阳","养肺润燥"],baduanjin:"阴阳平衡之时，全套练习，注重「往后瞧」舒缓秋乏"},
+  {name:"寒露",pinyin:"Hán Lù",season:"秋",seasonCol:"#8B4513",order:17,desc:"露气寒冷，将凝结也",phenology:"鸿雁来宾，雀入大水为蛤，菊有黄华",climate:"气温继续下降",farming:"播种冬小麦",diet:"宜食芝麻、核桃",living:"注意足部保暖",health:["温阳散寒","养肺固表"],baduanjin:"多做「攒拳怒目增气力」振奋阳气，「两手攀足固肾腰」温肾固本"},
+  {name:"霜降",pinyin:"Shuāng Jiàng",season:"秋",seasonCol:"#A0522D",order:18,desc:"气肃而凝，露结为霜",phenology:"豺乃祭兽，草木黄落，蛰虫咸俯",climate:"初霜出现，深秋",farming:"收获最后作物",diet:"宜食柿子、白萝卜",living:"防寒保暖，护关节",health:["温肾固精","养筋壮骨"],baduanjin:"多做「两手攀足固肾腰」固肾壮腰，「攒拳怒目」增力御寒"},
+  {name:"立冬",pinyin:"Lì Dōng",season:"冬",seasonCol:"#708090",order:19,desc:"冬始至也，万物收藏",phenology:"水始冰，地始冻，雉入大水为蜃",climate:"冬季开始，气温骤降",farming:"冬储冬藏",diet:"宜食饺子、羊肉温补",living:"早卧晚起，必待日光",health:["温肾固精","养藏阳气"],baduanjin:"冬藏时节，多做「两手攀足固肾腰」固肾藏精，「攒拳怒目增气力」振奋阳气"},
+  {name:"小雪",pinyin:"Xiǎo Xuě",season:"冬",seasonCol:"#B0C4DE",order:20,desc:"天降小雪，寒气渐至",phenology:"虹藏不见，天气上升地气下降，闭塞而成冬",climate:"开始降雪，气温低",farming:"温室种植",diet:"宜食温补之品",living:"防寒保暖，泡脚暖身",health:["温阳补肾","养心安神"],baduanjin:"多做「攒拳怒目增气力」振奋阳气御寒，「背后七颠百病消」收功归元"},
+  {name:"大雪",pinyin:"Dà Xuě",season:"冬",seasonCol:"#FFFFFF",order:21,desc:"雪盛也，万物伏藏",phenology:"鹖鴠不鸣，虎始交，荔挺出",climate:"大雪纷飞，天寒地冻",farming:"田间管理",diet:"宜食羊肉、红薯",living:"保暖防寒，适度运动",health:["温肾壮阳","养精蓄锐"],baduanjin:"室内练习为主，「两手攀足固肾腰」固肾壮腰，动作宜缓慢柔和"},
+  {name:"冬至",pinyin:"Dōng Zhì",season:"冬",seasonCol:"#4682B4",order:22,desc:"日短至极，阴极阳生",phenology:"蚯蚓结，麋角解，水泉动",climate:"白昼最短，数九寒天",farming:"休养生息",diet:"宜食饺子、汤圆",living:"早卧晚起，节制房事",health:["一阳初生","养肾固本"],baduanjin:"一阳初生之时，宜全套柔和练习，以「背后七颠百病消」收功，助阳气萌发"},
+  {name:"小寒",pinyin:"Xiǎo Hán",season:"冬",seasonCol:"#5F9EA0",order:23,desc:"寒气尚小，未至极",phenology:"雁北乡，鹊始巢，雉始雊",climate:"严寒开始",farming:"果树修剪",diet:"宜食腊八粥温补",living:"防寒防冻，暖足暖背",health:["温阳散寒","固肾养精"],baduanjin:"多做「攒拳怒目增气力」振奋阳气，「两手攀足固肾腰」温肾固精"},
+  {name:"大寒",pinyin:"Dà Hán",season:"冬",seasonCol:"#2F4F4F",order:24,desc:"寒气逆极，一年最冷",phenology:"鸡始乳，征鸟厉疾，水泽腹坚",climate:"一年最冷时期",farming:"准备春耕",diet:"宜食温补御寒之品",living:"防寒保暖，蓄势待发",health:["温肾散寒","养藏待发"],baduanjin:"大寒将过立春，全套八段锦柔缓练习，迎接新春，以「两手托天」开年升阳"},
+];
+
+// ===== 知识卡片数据 =====
+const KNOWLEDGE_CARDS = [
+  {icon:"📜",title:"八段锦起源",subtitle:"何时创立？",backTitle:"千年传承的养生瑰宝",backText:"八段锦起源于北宋，至今已有800余年历史。'八段'指八个动作，'锦'喻其如锦缎般珍贵优美。古人云：'世人若会修十二锦，夺造化，转枢机，天寿可期。'它是中国古代导引术的集大成者，由国家体育总局编订推广版本最为普及。"},
+  {icon:"🫁",title:"三焦是什么",subtitle:"中医核心概念",backTitle:"三焦——人体气化的通道",backText:"三焦是中医独有的概念，分为上焦（心肺）、中焦（脾胃）、下焦（肝肾膀胱）。三焦是元气运行的通道，也是水液代谢的通道。'两手托天理三焦'通过上举拉伸，疏通三焦气机，使全身气化功能正常运作。"},
+  {icon:"🌿",title:"节气从何而来",subtitle:"古人智慧",backTitle:"太阳与地球的精密对话",backText:"二十四节气是根据太阳在黄道上的位置划分的，每个节气约15天。它形成于春秋战国时期，完整确立于秦汉。2016年被列入联合国教科文组织人类非物质文化遗产名录。古人通过观测日影、星象、物候，精确总结了黄河流域的气候变化规律。"},
+  {icon:"💪",title:"马步的重要性",subtitle:"为什么扎马步？",backTitle:"马步——八段锦的根基",backText:"八段锦有4个动作需要马步（开弓、摇头摆尾、攒拳怒目）。马步要求两脚开立略宽于肩，屈膝半蹲，大腿接近水平。它能锻炼下肢力量，稳定重心，刺激足三阴三阳经络，同时也是气沉丹田的基础。古人云：'练拳不练功，到老一场空。'"},
+  {icon:"🌬️",title:"呼吸的奥秘",subtitle:"怎么呼吸？",backTitle:"逆腹式呼吸与自然呼吸",backText:"八段锦初学者用自然呼吸即可，熟练后可过渡到逆腹式呼吸——吸气时小腹内收，呼气时小腹外凸。关键原则：开吸合呼、起吸落呼。每个动作配合呼吸，才能达到'以意导气，以气运身'的效果。切忌憋气，呼吸要深长匀细。"},
+  {icon:"🔥",title:"心火是什么",subtitle:"中医术语解读",backTitle:"心火——心经的邪热",backText:"中医认为心属火，心火旺则心烦失眠、口舌生疮、小便短赤。'摇头摆尾去心火'通过马步下蹲、摇头摆尾的动作，疏通心经与肾经，引心火下行交于肾水，达到心肾相交、水火既济的效果。这体现了中医'上病下治'的智慧。"},
+  {icon:"🩺",title:"五劳七伤",subtitle:"说的是什么？",backTitle:"五劳七伤——过劳致虚",backText:"五劳：久视伤血、久卧伤气、久坐伤肉、久立伤骨、久行伤筋。七伤：大饱伤脾、大怒气逆伤肝、强力举重久坐湿地伤肾、形寒寒饮伤肺、忧愁思虑伤心、风雨寒暑伤形、恐惧不节伤志。'五劳七伤往后瞧'通过缓慢转头，放松颈肩，调理全身气血。"},
+  {icon:"🌅",title:"最佳练习时间",subtitle:"什么时候练？",backTitle:"子午卯酉——练习黄金时段",backText:"八段锦最佳练习时间：卯时（5-7点）晨起阳气升发时；酉时（17-19点）傍晚收功养肾时。每次练习约15-20分钟，全套8式约12-15分钟。饭后1小时内不宜练习，空腹时注意低血糖。每天坚持比偶尔猛练效果好百倍。"},
+  {icon:"☯️",title:"阴阳平衡",subtitle:"中医核心哲学",backTitle:"阴阳——万物之纲纪",backText:"八段锦每个动作都体现阴阳：上托为阳，下按为阴；开弓为阳，收拳为阴；摇头为阳，摆尾为阴。春养阳、冬养阴，夏至阳极阴生、冬至阴极阳生。练习时动作左右对称、上下协调，正是在调和阴阳，使身体归于平衡。"},
+  {icon:"🎯",title:"意念引导",subtitle:"以意导气",backTitle:"意到则气到，气到则力到",backText:"八段锦讲究'用意不用力'。托天时想象头顶蓝天，开弓时想象射向远方目标，攀足时想象触及大地。意念引导让神经系统和肌肉协调工作，增强练习效果。这是中国武术和气功独有的训练方法，区别于西方纯粹的肢体运动。"},
+];
+
+// ===== 问答题目 =====
+const QUIZ_QUESTIONS = [
+  {q:"八段锦起源于哪个朝代？",options:["唐朝","宋朝","明朝","清朝"],answer:1,explain:"八段锦起源于北宋，至今已有800余年历史。"},
+  {q:"'两手托天理三焦'中的'三焦'指什么？",options:["三个关节","上中下三个部位","三种呼吸法","三个穴位"],answer:1,explain:"三焦分为上焦（心肺）、中焦（脾胃）、下焦（肝肾膀胱），是元气和水液运行的通道。"},
+  {q:"二十四节气是根据什么划分的？",options:["月亮运行","太阳在黄道上的位置","农历日期","天气预报"],answer:1,explain:"二十四节气根据太阳在黄道上的位置划分，每个节气约15天，体现了古人对太阳运行的精确观测。"},
+  {q:"八段锦中有几个动作需要扎马步？",options:["2个","3个","4个","5个"],answer:2,explain:"开弓、摇头摆尾、攒拳怒目三个动作需要马步，马步是八段锦的根基。"},
+  {q:"下列哪个节气白天最长？",options:["春分","夏至","秋分","冬至"],answer:1,explain:"夏至是北半球白昼最长的一天，阳气最盛。"},
+  {q:"'摇头摆尾去心火'主要通过什么方式降心火？",options:["剧烈运动","马步下蹲引火下行","闭气","按摩穴位"],answer:1,explain:"通过马步下蹲、摇头摆尾，疏通心经与肾经，引心火下行交于肾水，达到心肾相交。"},
+  {q:"八段锦的最佳练习时间是什么时候？",options:["子时(23-1点)","卯时(5-7点)","午时(11-13点)","戌时(19-21点)"],answer:1,explain:"卯时（5-7点）晨起阳气升发时最佳，酉时（17-19点）傍晚也很好。"},
+  {q:"'五劳七伤往后瞧'中的'五劳'不包括以下哪个？",options:["久视伤血","久卧伤气","久坐伤肉","久食伤胃"],answer:3,explain:"五劳是久视伤血、久卧伤气、久坐伤肉、久立伤骨、久行伤筋，没有'久食伤胃'。"},
+  {q:"八段锦练习时的呼吸原则是什么？",options:["开呼合吸","开吸合呼","始终吸气","始终呼气"],answer:1,explain:"八段锦呼吸原则：开吸合呼、起吸落呼，配合动作开合升降。"},
+  {q:"冬至节气在八段锦练习中的特殊意义是？",options:["不宜练习","阴极阳生，宜柔缓练习助阳萌发","要剧烈运动","只能站桩"],answer:1,explain:"冬至一阳初生，是阴阳转换的关键节点，宜全套柔和练习，助阳气萌发。"},
+];
+
+// ===== 经络数据 =====
+const MERIDIANS = [
+  {name:"三焦经",full:"手少阳三焦经",color:"#FFD700",time:"21-23点",organs:["三焦","内分泌"],desc:"通行元气，运行水液。三焦经通畅则全身气化正常。",exercise:"两手托天理三焦",moveIdx:0},
+  {name:"肝经",full:"足厥阴肝经",color:"#4A7C4A",time:"1-3点",organs:["肝","胆","目","筋"],desc:"疏泄气机，藏血主筋。肝气舒畅则情志平和、气血通畅。",exercise:"左右开弓似射雕",moveIdx:1},
+  {name:"胆经",full:"足少阳胆经",color:"#6B8E23",time:"23-1点",organs:["胆","头","身侧"],desc:"决断之力，疏泄肝气。胆经通畅则头脑清晰、决断力强。",exercise:"左右开弓似射雕",moveIdx:1},
+  {name:"脾经",full:"足太阴脾经",color:"#CD853F",time:"9-11点",organs:["脾","胃","口","四肢"],desc:"运化水谷，统血主四肢。脾健则消化好、四肢有力。",exercise:"调理脾胃须单举",moveIdx:2},
+  {name:"胃经",full:"足阳明胃经",color:"#DAA520",time:"7-9点",organs:["胃","脾","面"],desc:"受纳腐熟，为后天之本。胃气充盛则精力充沛。",exercise:"调理脾胃须单举",moveIdx:2},
+  {name:"膀胱经",full:"足太阳膀胱经",color:"#3a6a8a",time:"15-17点",organs:["膀胱","肾","背","目"],desc:"主一身之表，卫外固表。膀胱经是人体最长的经络。",exercise:"五劳七伤往后瞧",moveIdx:3},
+  {name:"心经",full:"手少阴心经",color:"#c44",time:"11-13点",organs:["心","小肠","舌"],desc:"主血脉，藏神。心气充沛则面色红润、神志清明。",exercise:"摇头摆尾去心火",moveIdx:4},
+  {name:"肾经",full:"足少阴肾经",color:"#2F4F4F",time:"17-19点",organs:["肾","膀胱","骨","发"],desc:"藏精主骨，为先天之本。肾精充足则骨骼强健、精力旺盛。",exercise:"两手攀足固肾腰",moveIdx:5},
+  {name:"督脉",full:"督脉（奇经八脉）",color:"#FF4500",time:"—",organs:["脊柱","脑","髓"],desc:"阳脉之海，总督一身之阳。督脉通畅则阳气充盈。",exercise:"背后七颠百病消",moveIdx:7},
+];
+
+// ===== 趣味百科数据 =====
+const FUN_FACTS = [
+  {cat:"历史趣闻",fact:"八段锦有'文八段'和'武八段'之分，文八段坐着练（静功），武八段站着练（动功），现代流行的是武八段。"},
+  {cat:"数字之谜",fact:"八段锦全套共8式，每式6个呼吸约36秒，全套约12分钟，恰好是一个'地支'时辰（2小时）的1/10。"},
+  {cat:"节气之最",fact:"夏至是北半球白昼最长的一天（约15小时），冬至最短（约9小时），两者相差约6小时。"},
+  {cat:"命名趣谈",fact:"八段锦的'锦'字，古人解释为'锦者，金帛也，言其珍贵如金帛'，可见古人对这套功法的珍视程度。"},
+  {cat:"科学验证",fact:"现代研究表明，八段锦能降低血压、改善血糖、增强免疫力、缓解焦虑抑郁，已被纳入多家医院的康复处方。"},
+  {cat:"节气非遗",fact:"2016年，'二十四节气'被列入联合国教科文组织人类非物质文化遗产名录，被誉为'中国第五大发明'。"},
+  {cat:"呼吸科学",fact:"八段锦的深呼吸能使肺活量增加20%-30%，血氧饱和度提升，相当于给内脏做了一次按摩。"},
+  {cat:"马步功效",fact:"扎马步1分钟消耗约5千卡热量，相当于慢跑30秒。同时能增强膝关节稳定性，预防膝盖损伤。"},
+  {cat:"节气规律",fact:"二十四节气的间隔并非完全相等，由于地球公转速度不均匀，冬至前后节气间隔最短（约14天），夏至前后最长（约16天）。"},
+  {cat:"全球影响",fact:"八段锦已传播到全球100多个国家，日本称'八段錦'、韩国称'팔단금'，在东南亚尤为流行。"},
+  {cat:"物候之美",fact:"惊蛰的'桃始华'、清明的'桐始华'、霜降的'菊有黄华'——古人用花开花落来标记节气，堪称最早的物候学。"},
+  {cat:"练习数据",fact:"据统计，坚持练习八段锦3个月以上的人群，肩颈疼痛缓解率达78%，睡眠质量改善率达65%。"},
+];
+
+// ===== 四季养生时间轴数据 =====
+const SEASONAL_TIMELINE = [
+  {season:"春 · 生",text:"春季阳气升发，万物复苏。养生重点：疏肝理气、养阳升发、舒展筋骨。情志上要戒怒制躁，保持心情舒畅。",baduanjin:"推荐多练：左右开弓似射雕（疏肝）、两手托天理三焦（调畅气机）"},
+  {season:"夏 · 长",text:"夏季阳气旺盛，万物繁茂。养生重点：养心安神、清热降火、益气养阴。切忌贪凉饮冷，午间小憩养心。",baduanjin:"推荐多练：摇头摆尾去心火（清心安神）、背后七颠百病消（引火归元）"},
+  {season:"秋 · 收",text:"秋季阳气渐收，万物成熟。养生重点：润肺养阴、收敛神气、防秋燥。起居上早卧早起，与鸡俱兴。",baduanjin:"推荐多练：五劳七伤往后瞧（放松肩颈）、两手攀足固肾腰（固肾收摄）"},
+  {season:"冬 · 藏",text:"冬季阳气内藏，万物伏藏。养生重点：温肾固精、养藏阳气、防寒保暖。起居上早卧晚起，必待日光。",baduanjin:"推荐多练：攒拳怒目增气力（振奋阳气）、两手攀足固肾腰（固肾藏精）"},
+  {season:"四季 · 总则",text:"春夏养阳，秋冬养阴。春不食寒以养肝，夏不食冷以养心，秋不食辣以养肺，冬不食咸以养肾。每日坚持八段锦，顺应四时，寿蔽天地。",baduanjin:"全套八段锦适合四季练习，根据节气调整重点式，持之以恒方见奇效"},
+];
+
+// ===== 初始化 =====
+let score = 0;
+function addScore(n) {
+  score += n;
+  const el = document.getElementById('score-val');
+  el.textContent = score;
+  el.style.transform = 'scale(1.5)';
+  setTimeout(() => el.style.transform = '', 300);
+}
+
+// ===== Tab 切换 =====
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+  });
+});
+
+// ===== 节气轮盘绘制 =====
+function drawWheel() {
+  const svg = document.getElementById('wheel-svg');
+  const cx = 200, cy = 200, rOuter = 180, rInner = 55;
+  const colors = {
+    春: '#4A7C4A', 夏: '#DAA520', 秋: '#CD853F', 冬: '#5F9EA0'
+  };
+  
+  let html = '';
+  // 外圈装饰
+  html += `<circle cx="${cx}" cy="${cy}" r="${rOuter+8}" fill="none" stroke="rgba(212,175,55,0.1)" stroke-width="1"/>`;
+  html += `<circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="none" stroke="rgba(212,175,55,0.15)" stroke-width="2"/>`;
+  
+  SOLAR_TERMS_FULL.forEach((term, i) => {
+    const angle = (i / 24) * Math.PI * 2 - Math.PI / 2;
+    const nextAngle = ((i + 1) / 24) * Math.PI * 2 - Math.PI / 2;
+    
+    // 扇形
+    const x1 = cx + rInner * Math.cos(angle);
+    const y1 = cy + rInner * Math.sin(angle);
+    const x2 = cx + rOuter * Math.cos(angle);
+    const y2 = cy + rOuter * Math.sin(angle);
+    const x3 = cx + rOuter * Math.cos(nextAngle);
+    const y3 = cy + rOuter * Math.sin(nextAngle);
+    const x4 = cx + rInner * Math.cos(nextAngle);
+    const y4 = cy + rInner * Math.sin(nextAngle);
+    
+    const fillCol = colors[term.season] || '#666';
+    const path = `M ${x1} ${y1} L ${x2} ${y2} A ${rOuter} ${rOuter} 0 0 1 ${x3} ${y3} L ${x4} ${y4} A ${rInner} ${rInner} 0 0 0 ${x1} ${y1} Z`;
+    
+    html += `<path class="term-arc" d="${path}" fill="${fillCol}" fill-opacity="0.15" stroke="rgba(212,175,55,0.2)" stroke-width="0.5" data-idx="${i}"/>`;
+    
+    // 节气名称
+    const midAngle = (angle + nextAngle) / 2;
+    const textR = (rInner + rOuter) / 2;
+    const tx = cx + textR * Math.cos(midAngle);
+    const ty = cy + textR * Math.sin(midAngle);
+    const rotation = (midAngle * 180 / Math.PI) + 90;
+    
+    html += `<text x="${tx}" y="${ty}" fill="${fillCol}" font-size="13" font-weight="600" text-anchor="middle" dominant-baseline="middle" transform="rotate(${rotation} ${tx} ${ty})" style="pointer-events:none;letter-spacing:2px">${term.name}</text>`;
+    
+    // 小圆点
+    const dotR = rOuter - 12;
+    const dx = cx + dotR * Math.cos(midAngle);
+    const dy = cy + dotR * Math.sin(midAngle);
+    html += `<circle cx="${dx}" cy="${dy}" r="3" fill="${fillCol}" style="pointer-events:none"/>`;
+  });
+  
+  // 内圈
+  html += `<circle cx="${cx}" cy="${cy}" r="${rInner}" fill="none" stroke="rgba(212,175,55,0.2)" stroke-width="1.5"/>`;
+  
+  // 四季标签
+  const seasons = [
+    {label:"春", angle:-Math.PI/2 + (Math.PI/24)*3},
+    {label:"夏", angle:-Math.PI/2 + (Math.PI/24)*9},
+    {label:"秋", angle:-Math.PI/2 + (Math.PI/24)*15},
+    {label:"冬", angle:-Math.PI/2 + (Math.PI/24)*21},
+  ];
+  seasons.forEach(s => {
+    const sr = rOuter + 18;
+    const sx = cx + sr * Math.cos(s.angle);
+    const sy = cy + sr * Math.sin(s.angle);
+    html += `<text x="${sx}" y="${sy}" fill="${colors[s.label]}" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="middle" style="pointer-events:none">${s.label}</text>`;
+  });
+  
+  svg.innerHTML = html;
+  
+  // 点击事件
+  svg.querySelectorAll('.term-arc').forEach(arc => {
+    arc.addEventListener('click', () => {
+      const idx = parseInt(arc.dataset.idx);
+      selectTerm(idx);
+    });
+  });
+}
+
+function selectTerm(idx) {
+  const term = SOLAR_TERMS_FULL[idx];
+  
+  // 高亮轮盘
+  document.querySelectorAll('.term-arc').forEach(a => a.classList.remove('active'));
+  document.querySelector(`.term-arc[data-idx="${idx}"]`)?.classList.add('active');
+  
+  // 中心
+  document.getElementById('season-icon').textContent = term.season;
+  document.getElementById('season-name').textContent = term.name;
+  document.getElementById('season-pinyin').textContent = term.pinyin;
+  
+  // 详情面板
+  document.getElementById('td-name').textContent = term.name;
+  document.getElementById('td-pinyin').textContent = term.pinyin;
+  document.getElementById('td-season').textContent = term.season + '季';
+  document.getElementById('td-order').textContent = '第' + term.order + '节气';
+  document.getElementById('td-desc').textContent = term.desc;
+  document.getElementById('td-phenology').textContent = term.phenology;
+  document.getElementById('td-climate').textContent = term.climate;
+  document.getElementById('td-farming').textContent = term.farming;
+  document.getElementById('td-diet').textContent = term.diet;
+  document.getElementById('td-living').textContent = term.living;
+  
+  const healthEl = document.getElementById('td-health');
+  healthEl.innerHTML = term.health.map(h => `<div class="td-health-item">${h}</div>`).join('');
+  
+  document.getElementById('td-baduanjin').textContent = term.baduanjin;
+  
+  addScore(2);
+}
+
+// ===== 知识卡片 =====
+function renderCards() {
+  const grid = document.getElementById('cards-grid');
+  grid.innerHTML = KNOWLEDGE_CARDS.map(card => `
+    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <div class="fc-icon">${card.icon}</div>
+          <div class="fc-title">${card.title}</div>
+          <div class="fc-subtitle">${card.subtitle}</div>
+          <div class="fc-hint">点击翻转查看答案 ↻</div>
+        </div>
+        <div class="flip-card-back">
+          <div class="fc-back-title">${card.backTitle}</div>
+          <div class="fc-back-text">${card.backText}</div>
+          <div class="fc-hint" style="color:var(--text-d)">点击翻回 ↻</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  
+  // 首次翻看给分
+  let cardScored = new Set();
+  grid.querySelectorAll('.flip-card').forEach((card, i) => {
+    card.addEventListener('click', () => {
+      if (!cardScored.has(i)) {
+        cardScored.add(i);
+        addScore(3);
+      }
+    });
+  });
+}
+
+// ===== 趣味问答 =====
+let quizIdx = 0, quizScore = 0, quizAnswered = false;
+
+function renderQuiz() {
+  if (quizIdx >= QUIZ_QUESTIONS.length) {
+    showQuizResult();
+    return;
+  }
+  
+  quizAnswered = false;
+  const q = QUIZ_QUESTIONS[quizIdx];
+  
+  document.getElementById('qpf').style.width = `${(quizIdx / QUIZ_QUESTIONS.length) * 100}%`;
+  document.getElementById('qpt').textContent = `第 ${quizIdx + 1} / ${QUIZ_QUESTIONS.length} 题`;
+  document.getElementById('qq').textContent = q.q;
+  
+  const optsEl = document.getElementById('qo');
+  const letters = ['A', 'B', 'C', 'D'];
+  optsEl.innerHTML = q.options.map((opt, i) => `
+    <div class="quiz-option" data-idx="${i}">
+      <div class="opt-letter">${letters[i]}</div>
+      <span>${opt}</span>
+    </div>
+  `).join('');
+  
+  optsEl.querySelectorAll('.quiz-option').forEach(el => {
+    el.addEventListener('click', () => {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const chosen = parseInt(el.dataset.idx);
+      
+      optsEl.querySelectorAll('.quiz-option').forEach(o => o.classList.add('disabled'));
+      
+      const fb = document.getElementById('qf');
+      const ft = document.getElementById('qft');
+      const ftx = document.getElementById('qftx');
+      
+      if (chosen === q.answer) {
+        el.classList.add('correct');
+        quizScore++;
+        fb.className = 'quiz-feedback show correct';
+        ft.textContent = '回答正确！+10 福气值';
+        addScore(10);
+      } else {
+        el.classList.add('wrong');
+        optsEl.querySelectorAll('.quiz-option')[q.answer].classList.add('correct');
+        fb.className = 'quiz-feedback show wrong';
+        ft.textContent = '回答错误';
+        addScore(2);
+      }
+      ftx.textContent = q.explain;
+      
+      document.getElementById('qnb').classList.add('show');
+    });
+  });
+  
+  document.getElementById('qf').className = 'quiz-feedback';
+  document.getElementById('qnb').classList.remove('show');
+}
+
+function showQuizResult() {
+  document.getElementById('quiz-main').style.display = 'none';
+  document.getElementById('quiz-result').classList.add('show');
+  document.getElementById('rs').textContent = `${quizScore} / ${QUIZ_QUESTIONS.length}`;
+  
+  let title, desc;
+  if (quizScore >= 9) {
+    title = '养生达人！';
+    desc = `你对节气与八段锦的理解已达专家水准！气血充盈，福寿康宁。+50 福气值奖励！`;
+    addScore(50);
+  } else if (quizScore >= 7) {
+    title = '学识渊博！';
+    desc = `不错的成绩！你对传统养生文化有扎实的了解，继续精进必成大家。+30 福气值奖励！`;
+    addScore(30);
+  } else if (quizScore >= 5) {
+    title = '初窥门径';
+    desc = `有一定基础，但还需多多学习。建议多翻看知识卡片和节气轮盘，寓教于乐。+15 福气值鼓励！`;
+    addScore(15);
+  } else {
+    title = '继续加油！';
+    desc = `路漫漫其修远兮。建议从节气轮盘和知识卡片开始，逐步了解八段锦的奥妙。+5 福气值鼓励！`;
+    addScore(5);
+  }
+  
+  document.getElementById('rt').textContent = title;
+  document.getElementById('rd').textContent = desc;
+}
+
+document.getElementById('qnb').addEventListener('click', () => {
+  quizIdx++;
+  renderQuiz();
+});
+
+document.getElementById('restart-btn').addEventListener('click', () => {
+  quizIdx = 0;
+  quizScore = 0;
+  document.getElementById('quiz-main').style.display = '';
+  document.getElementById('quiz-result').classList.remove('show');
+  renderQuiz();
+});
+
+// ===== 经络图谱 =====
+function renderMeridians() {
+  const grid = document.getElementById('meridian-grid');
+  grid.innerHTML = MERIDIANS.map(m => `
+    <div class="meridian-card">
+      <div class="mc-header">
+        <div class="mc-dot" style="background:${m.color}"></div>
+        <div class="mc-name">${m.full}</div>
+        <div class="mc-time">${m.time}</div>
+      </div>
+      <div class="mc-desc">${m.desc}</div>
+      <div class="mc-organs">
+        ${m.organs.map(o => `<span class="mc-organ">${o}</span>`).join('')}
+      </div>
+      <div class="mc-exercise">对应八段锦：${m.exercise}</div>
+    </div>
+  `).join('');
+  
+  let mScored = new Set();
+  grid.querySelectorAll('.meridian-card').forEach((card, i) => {
+    card.addEventListener('click', () => {
+      if (!mScored.has(i)) {
+        mScored.add(i);
+        addScore(2);
+      }
+    });
+  });
+}
+
+// ===== 趣味百科 =====
+function renderFacts() {
+  const grid = document.getElementById('fact-grid');
+  grid.innerHTML = FUN_FACTS.map((f, i) => `
+    <div class="fact-card">
+      <div class="fc-num">${String(i+1).padStart(2,'0')}</div>
+      <div class="fc-cat">${f.cat}</div>
+      <div class="fc-fact">${f.fact}</div>
+    </div>
+  `).join('');
+}
+
+// ===== 四季养生时间轴 =====
+function renderTimeline() {
+  const tl = document.getElementById('timeline');
+  tl.innerHTML = SEASONAL_TIMELINE.map(item => `
+    <div class="tl-item">
+      <div class="tl-season">${item.season}</div>
+      <div class="tl-text">${item.text}</div>
+      <div class="tl-baduanjin">${item.baduanjin}</div>
+    </div>
+  `).join('');
+}
+
+// ===== 启动 =====
+drawWheel();
+renderCards();
+renderQuiz();
+renderMeridians();
+renderFacts();
+renderTimeline();
+selectTerm(0);
+
+// 键盘快捷键
+document.addEventListener('keydown', (e) => {
+  const activeTab = document.querySelector('.tab.active');
+  if (!activeTab) return;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    const tabs = Array.from(document.querySelectorAll('.tab'));
+    const idx = tabs.indexOf(activeTab);
+    let next;
+    if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+    else next = (idx - 1 + tabs.length) % tabs.length;
+    tabs[next].click();
+  }
+});
+</script>
+<script src="js/polished-audio.js"></script>
+</body>
+</html>
